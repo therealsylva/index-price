@@ -3,10 +3,10 @@
 This incremental calculation starts from the published state at 2026-11-26T00:00:00.000000Z and applies only completed, in-scope competitive matches declared by the batch manifest through 2026-12-08T20:00:00.000000Z. Earlier accepted state and movements remain cumulative. Friendlies are excluded by the frozen competition allow-list.
 
 - Matches applied: **146** (146 Extended; 0 BASIC-partial where player-level Extended facts were unavailable)
-- Extended player appearances resolved: **4008/4555** (88.0%)
+- Extended player appearances resolved: **4011/4555** (88.1%)
 - Clubs repriced: **154**
-- Players repriced: **2329**
-- Unmapped player appearances held (never identity-guessed): **547**
+- Players repriced: **2330**
+- Unmapped player appearances held (never identity-guessed): **544**
 
 ## Biggest club rises
 
@@ -49,7 +49,7 @@ This incremental calculation starts from the published state at 2026-11-26T00:00
 | Moisés Caicedo | 2233.811 | 2345.197 | +4.99% | 3 |
 | Tarik Muharemović | 1207.752 | 1265.553 | +4.79% | 3 |
 | Emil Audero | 1115.800 | 1165.898 | +4.49% | 2 |
-| Pierre-Emile Højbjerg | 3501.246 | 3655.692 | +4.41% | 3 |
+| Pierre-Emile Højbjerg | 3501.246 | 3655.710 | +4.41% | 3 |
 | Aleix García | 2984.519 | 3113.517 | +4.32% | 3 |
 | Sadibou Sané | 1257.952 | 1311.379 | +4.25% | 3 |
 | Yvon Mvogo | 1293.411 | 1348.006 | +4.22% | 2 |

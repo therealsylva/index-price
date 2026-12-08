@@ -2495,5 +2495,17 @@
     "active player stats for both sides",
     "shots on target for both sides",
     "statistic adapter accepted all players"
+  ],
+  "verifiedPlayerIdentities": [
+    {
+      "providerPlayerId": "675088",
+      "entityId": "player:dqfk7czrayirrvonirtk2mk15",
+      "appearances": 3,
+      "sources": [
+        "https://www.fotmob.com/players/675088/rodri",
+        "https://www.fcbarcelona.com/en/football/first-team/players/16286/rodrigo-hernandez-cascante",
+        "market-history/2026-11-06/inputs/instruments.json"
+      ]
+    }
   ]
 }

@@ -24,7 +24,7 @@ The planner verifies all 38 contracts. The existing CSV-pricing adapter clamps
 execution marks inside each current band with quote room on both sides. No CSV
 history is imported, regenerated or rewritten by this deployment.
 
-The helper validates the 12,418 price rows and 24,715 movement records before
+The helper validates the 12,418 price rows and 24,718 movement records before
 writing. It plans base and pair bands from the verified snapshot, validates each
 correction with the backend's normal market-publication validator, and checks
 the current runtime version/hash fences for all 38 markets.

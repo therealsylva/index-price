@@ -118,20 +118,22 @@ def sync_match_checkpoint(release):
     sql = r"""
 BEGIN;
 SELECT pg_advisory_xact_lock(hashtextextended('admin-match-preparation', 0));
-CREATE TEMP TABLE new_index_checkpoint (value jsonb) ON COMMIT DROP;
+CREATE TEMP TABLE new_index_checkpoint (value jsonb, manifest_hash text) ON COMMIT DROP;
 COPY new_index_checkpoint FROM STDIN;
-""" + copied + "\n\\.\n" + r"""
+""" + copied + "\t" + release["manifestSha256"] + "\n\\.\n" + r"""
 DO $checkpoint$
 DECLARE
     candidate jsonb := (SELECT value FROM new_index_checkpoint);
+    expected_hash text := (SELECT manifest_hash FROM new_index_checkpoint);
+    official jsonb := public.read_index_price_release();
     saved jsonb;
 BEGIN
     SELECT checkpoint INTO STRICT saved FROM private.index_calculator_state WHERE id FOR UPDATE;
-    IF saved = candidate THEN RETURN; END IF;
-    IF (public.read_index_price_release()->>'manifestText')::jsonb->>'asOf'
-        IS DISTINCT FROM candidate->'forward'->>'as_of' THEN
+    IF official->>'manifestHash' IS DISTINCT FROM expected_hash
+        OR (official->>'manifestText')::jsonb->>'asOf' IS DISTINCT FROM candidate->'forward'->>'as_of' THEN
         RAISE EXCEPTION 'Official index release must be active before syncing the match checkpoint';
     END IF;
+    IF saved = candidate THEN RETURN; END IF;
     IF EXISTS (SELECT 1 FROM private.admin_matches
                WHERE state IN ('live', 'kickoff_preparing', 'fulltime_preparing')
                   OR (state = 'scheduled' AND kickoff_at <= clock_timestamp())) THEN

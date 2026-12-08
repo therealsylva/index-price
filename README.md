@@ -8,9 +8,9 @@ require new data plus a batch manifest—not a new date-specific program.
 
 The current publication is **8 December 2026, 20:00 UTC**. It advances the
 November 26 checkpoint with 146 completed matches, including the two early
-Champions League fixtures on December 8. It adds 4,300 movements for 24,715
+Champions League fixtures on December 8. It adds 4,303 movements for 24,718
 cumulative movements and 12,418 price rows. It recalculates 154 clubs and
-2,329 players and holds 547 unresolved player appearances.
+2,330 players and holds 544 unresolved player appearances.
 
 The seven Champions League matches kicking off at the cutoff belong to the
 next update. The source audit reconciles league schedules, independent daily
