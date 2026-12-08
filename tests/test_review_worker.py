@@ -1,0 +1,47 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from review_worker import candidate_paths, validate_batch
+
+
+class ReviewWorkerTest(unittest.TestCase):
+    def setUp(self):
+        self.pointer = {"asOf": "2026-08-26T00:00:00.000000Z", "publication": "2026-08-26"}
+        self.batch = {
+            "schema": "blackbook.index.update-batch.v1", "provider": "fotmob",
+            "from": "2026-08-26T00:00:00Z", "asOf": "2026-08-27T00:00:00Z",
+            "expectedMatchIds": ["fotmob:42"],
+        }
+
+    def test_accepts_normalized_utc_and_true_advance(self):
+        self.assertEqual(validate_batch(self.batch, self.pointer), "2026-08-27")
+
+    def test_rejects_stale_checkpoint(self):
+        self.batch["from"] = "2026-08-25T00:00:00Z"
+        with self.assertRaisesRegex(ValueError, "stale"):
+            validate_batch(self.batch, self.pointer)
+
+    def test_rejects_same_publication_day(self):
+        self.batch["asOf"] = "2026-08-26T15:30:00Z"
+        with self.assertRaisesRegex(ValueError, "immutable"):
+            validate_batch(self.batch, self.pointer)
+
+    def test_rejects_duplicate_match_ids(self):
+        self.batch["expectedMatchIds"] *= 2
+        with self.assertRaisesRegex(ValueError, "unique"):
+            validate_batch(self.batch, self.pointer)
+
+    def test_rejects_future_cutoff(self):
+        self.batch["asOf"] = "9999-01-01T00:00:00Z"
+        with self.assertRaisesRegex(ValueError, "future"):
+            validate_batch(self.batch, self.pointer)
+
+    def test_rejects_unrelated_files(self):
+        pointers = ["football/current.json", "state/current.json"]
+        candidate_paths(pointers + ["updates/2026-08-27/batch.json"], "2026-08-27")
+        with self.assertRaisesRegex(ValueError, "unexpected"):
+            candidate_paths(pointers + ["tools/update.py"], "2026-08-27")
+        with self.assertRaisesRegex(ValueError, "both"):
+            candidate_paths(pointers[:1], "2026-08-27")
