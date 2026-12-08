@@ -1,9 +1,13 @@
+import json
 import sys
+import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from review_worker import candidate_paths, validate_batch
+from review_worker import candidate_paths, updater_flags, validate_batch, verify_completed_inputs
 
 
 class ReviewWorkerTest(unittest.TestCase):
@@ -45,3 +49,35 @@ class ReviewWorkerTest(unittest.TestCase):
             candidate_paths(pointers + ["tools/update.py"], "2026-08-27")
         with self.assertRaisesRegex(ValueError, "both"):
             candidate_paths(pointers[:1], "2026-08-27")
+
+    def test_intraday_checkpoint_to_midnight(self):
+        self.pointer = {"asOf": "2026-12-08T20:00:00.000000Z", "publication": "2026-12-08"}
+        self.batch.update({"from": "2026-12-08T20:00:00Z", "asOf": "2026-12-09T00:00:00Z"})
+        now = datetime(2026, 12, 9, 0, 1, tzinfo=timezone.utc)
+        self.assertEqual(validate_batch(self.batch, self.pointer, now=now), "2026-12-09")
+        with patch("review_worker.run", return_value="  --allow-intraday  Allow non-midnight UTC"):
+            self.assertEqual(updater_flags(Path("."), self.batch), ("--allow-intraday",))
+        with patch("review_worker.run", return_value="  --dry-run"):
+            with self.assertRaisesRegex(ValueError, "does not support"):
+                updater_flags(Path("."), self.batch)
+
+    def test_midnight_batch_does_not_probe_for_flag(self):
+        with patch("review_worker.run") as run:
+            self.assertEqual(updater_flags(Path("."), self.batch), ())
+            run.assert_not_called()
+
+    def test_unresolved_or_missing_fixture_holds_cutoff(self):
+        self.batch.update({"from": "2026-12-08T20:00:00Z", "asOf": "2026-12-09T00:00:00Z"})
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / "42.json"
+            general = {"matchId": 42, "matchTimeUTCDate": "2026-12-08T23:50:00Z", "finished": False}
+            path.write_text(json.dumps({"general": general}))
+            with self.assertRaisesRegex(ValueError, "not confirmed finished"):
+                verify_completed_inputs(root, self.batch)
+            path.unlink()
+            with self.assertRaisesRegex(ValueError, "missing completed fixture"):
+                verify_completed_inputs(root, self.batch)
+            general["finished"] = True
+            path.write_text(json.dumps({"general": general}))
+            verify_completed_inputs(root, self.batch)
