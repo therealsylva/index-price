@@ -1,0 +1,2499 @@
+{
+  "schema": "blackbook.index.source-preflight.v1",
+  "leagueDailyReconciliation": "PASS",
+  "leagueDailyChecks": "Exact full-time score multiset by UTC day and competition matched FotMob and LiveScore. Provider match identity, team IDs, score, and kickoff matched the FotMob schedules and details.",
+  "sourceDetailFormat": "FotMob public match page embedded pageProps JSON, excluding HTML",
+  "matches": [
+    {
+      "matchId": "fotmob:6112500",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112500",
+        "sha256": "a022f01215cfeb8d80b91c58ebcb2f77c0064635c31c3bd313c99e43b64ea25f",
+        "bytes": 271514
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        0
+      ],
+      "activePlayers": [
+        15,
+        13
+      ]
+    },
+    {
+      "matchId": "fotmob:6112357",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112357",
+        "sha256": "6b2241604c1460deeefc3654a245a087e52dcf6c0690565fbead20f55316e3bb",
+        "bytes": 328901
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112348",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112348",
+        "sha256": "e8f1de12d31779b8361ed3da27a1535133022a713d345eba2c8a912b98977175",
+        "bytes": 311584
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        2
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112290",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112290",
+        "sha256": "b5b5dc8b97c507f3a303d13c350bb7e5d93f4267fa41f675bfa17216bbd7a70d",
+        "bytes": 289209
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        2
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112277",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112277",
+        "sha256": "2a3854181e11c908c49a62b242ebeb41dafdc9713b13c73501d14b03643e2ba8",
+        "bytes": 254266
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        0
+      ],
+      "activePlayers": [
+        14,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112266",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112266",
+        "sha256": "963dc2d5f2edc1fd27d7042288c0a01ec1a11482e79d9c79254664996b352122",
+        "bytes": 320513
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        4
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112297",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112297",
+        "sha256": "2cc70f45ee2127996ee585ff2cacb26593fcf0b8f65290524017694178bf2387",
+        "bytes": 300842
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112288",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112288",
+        "sha256": "9f2f98a47a544cc179acdbd9e7950a155a3c88a6c2cf582d68db48b3a724eec7",
+        "bytes": 292060
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        2
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112282",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112282",
+        "sha256": "ba5183ce7df0120ece276b54a4ee60c9ff858f8d2c812581c7ae967447651bc3",
+        "bytes": 306265
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        4,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112395",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112395",
+        "sha256": "c9be07c80edf4e4c3307f01461c02f6f74926cddaa213ac746e33243faa9f376",
+        "bytes": 301653
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        4,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112494",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112494",
+        "sha256": "a7d711b2175efb483ce51d9e5cebe4b08f9b7dab2f19aff3a500ecb9510ea00b",
+        "bytes": 284569
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        4
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112421",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112421",
+        "sha256": "8823576dd0e06e61f5c9e4ac7b78d2ec85c77934f1be7a57a3b033dc6a27830c",
+        "bytes": 315236
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        4,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112554",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112554",
+        "sha256": "c129bb3145e34239ccef852b1e3696e1ead429300d42ee710f2437ca87cd5722",
+        "bytes": 279279
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112546",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112546",
+        "sha256": "5bc41328740e05d1f3631c2de55b91aa38eb93b7a595dfa17a5284809887a901",
+        "bytes": 278116
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112495",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112495",
+        "sha256": "001b49c1bc94f905d47fdda1f8df0c8f5bfc09c452fa43537f399e6b00b1a525",
+        "bytes": 302649
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        3
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112551",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112551",
+        "sha256": "47a5650f925763776494f03e8b2eda00c74408b799820b077fc5bc95298be26c",
+        "bytes": 289176
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112527",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112527",
+        "sha256": "4362d61276a9042d3547c0ea3de7c3355ff984658eaa2abfa82c88d640a61a56",
+        "bytes": 295296
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112417",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112417",
+        "sha256": "5d7c00fcc72efd4df3e935332526a84426661e69d68b594b0c244b6398c4cc79",
+        "bytes": 289904
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        2
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112322",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112322",
+        "sha256": "531ea355a8f93b7905703ba4a59cdd2364186bd1b7c0807f2f5120ffbc2fd66b",
+        "bytes": 330362
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112280",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112280",
+        "sha256": "deac12e9644f009f397d76d502a3dabb2b5e4ae80dc21ecf25707c5cda268864",
+        "bytes": 283810
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        0
+      ],
+      "activePlayers": [
+        14,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:6112352",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112352",
+        "sha256": "bc06e9c9b2553a5ae977143528501304da8b652d5654d1950a486d2a45e94afe",
+        "bytes": 321272
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112252",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112252",
+        "sha256": "ac545a2a05848198dff15578be76ef2dc066486f7b56c59dab6f41189a9d0bdf",
+        "bytes": 335930
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        4,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112261",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112261",
+        "sha256": "54958cd373e27c3bf18a10980edd37cac2ceae8ac9aa59c1e6172c3243bf219e",
+        "bytes": 290319
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        0
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:6112367",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112367",
+        "sha256": "6d537963dacfc4d1118cf28f2e9575960225234941ffe2a0820f037c9444967b",
+        "bytes": 318258
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112371",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112371",
+        "sha256": "7ea02790e015b6e81136c90435a58eddfacef34ad614fa8abbce50c48acaf6ea",
+        "bytes": 282223
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        3
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112302",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112302",
+        "sha256": "082db5aba29461372f3688b4df5ff37792f05e0a5c654e18775892bbbc24d209",
+        "bytes": 327970
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        4
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112332",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112332",
+        "sha256": "c1aa9cc435aa8bf91093fa6e4c796ae6e458e0731b19ad8197a662225744b742",
+        "bytes": 305339
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112359",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112359",
+        "sha256": "9f1d7f4e81c8697e9a5110952bee01f5343d1ee53c82a45e291e267b5ca58e53",
+        "bytes": 299710
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        2
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112486",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112486",
+        "sha256": "4c77243dfae4bc6c905fb119c7c357aa33a76f436e39567810e72287aaf590bb",
+        "bytes": 319592
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        3
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112391",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112391",
+        "sha256": "bed3c2481211e6aad9e31e24fda99131a7e350562b0d44a95cff06dc860598a9",
+        "bytes": 290719
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        4,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112542",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112542",
+        "sha256": "15b54136bf7aea86c62a88a9acff5d2fea3add59736ac4e1162dccc59ad27e07",
+        "bytes": 282150
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        2
+      ],
+      "activePlayers": [
+        15,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:6112529",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112529",
+        "sha256": "186b0a375ae8023be7ed0214804794f4de3b3b7fcce224a5efc8dda823168e23",
+        "bytes": 300924
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        2
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112397",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112397",
+        "sha256": "3e25d13812af891bdb7af016d125074a40da79ae0994fbf51e12d56a4ac374eb",
+        "bytes": 285653
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112411",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112411",
+        "sha256": "d03bc0a0bd19647d8ac0afa3e704e47f099a53a03aac16391806a8f94d67b08d",
+        "bytes": 304025
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6112524",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112524",
+        "sha256": "97735cd6252da110963a12440a2ac0d0e594ca0a154d5e265d69014bc1dd643b",
+        "bytes": 252984
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        2
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:6112535",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6112535",
+        "sha256": "6eef342efc57e901c73981b8cd494258e5be79d5b74557e615959d8cfc5f5902",
+        "bytes": 217591
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        0
+      ],
+      "activePlayers": [
+        13,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5881241",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881241",
+        "sha256": "655a539008e6cc42a44ab61e413b4e9a69f444ac42191953f0398f7fdc5988b5",
+        "bytes": 362072
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        3
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5803002",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803002",
+        "sha256": "b6b3a3338cb0206e22683ec7c2d6c1b93948130a7e386de4070bd3ea7b5f1024",
+        "bytes": 305614
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        0
+      ],
+      "activePlayers": [
+        14,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5749769",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749769",
+        "sha256": "29562f905d1af42319d55fae39b3f8450b2298120c71f1ca024b73f27d93199a",
+        "bytes": 290887
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795533",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795533",
+        "sha256": "78bd61a12e5be5cadf4afe7d2c565c07381c59e28fd40a008ccda826a0ee34d2",
+        "bytes": 322614
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        2
+      ],
+      "activePlayers": [
+        15,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5868146",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868146",
+        "sha256": "a2434e44048c37d980ed5bf1c0060c2d577971469a8e4cfed23404d48d4ea607",
+        "bytes": 333861
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        3
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868141",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868141",
+        "sha256": "121947c89ddc417c54dca6ffbc3c14de84aed358416089d3d66667bf0934143c",
+        "bytes": 300737
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        1
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5749763",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749763",
+        "sha256": "b7adc6578945085998483e5918ebe55a37ff88462633ffdca1c2b1ead043234c",
+        "bytes": 330058
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        0
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5881234",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881234",
+        "sha256": "3f7178bc08f1119d1605c2533cd01a97d2af4107ab1a728788e8a9a93a85d4f5",
+        "bytes": 345871
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        5,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5881236",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881236",
+        "sha256": "f324166fd777b2df05ab9a087b405837e6f03c493341f454af6bef971ca2611c",
+        "bytes": 276155
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        0
+      ],
+      "activePlayers": [
+        15,
+        14
+      ]
+    },
+    {
+      "matchId": "fotmob:5881238",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881238",
+        "sha256": "f16c7e94d6e065717f76f23f2be73f904888695ce7b18fa5dca03c962dc6436f",
+        "bytes": 298008
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5881239",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881239",
+        "sha256": "12af7bc497c0de78f56e87e8d93d0169e70ec096905e2bc35c8d24074fc72642",
+        "bytes": 336687
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        8,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795531",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795531",
+        "sha256": "b840f5d396696c1588d98d57ab7bf7c423b1d54aeec80d39099d9e139afa3043",
+        "bytes": 355879
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795532",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795532",
+        "sha256": "1b1f1d4382cc71397cba4d2b4be17ec1724255abbee3d4420152e6f02ffe2030",
+        "bytes": 375149
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        4
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5868147",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868147",
+        "sha256": "68ce0cd00e24a4d4a212d00f0f4972a6adc3f127736ae8ab0d0fd281f5f7e769",
+        "bytes": 335426
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        4
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5803000",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803000",
+        "sha256": "7968a40b31a93bb123cdb5c9dc865816bb103caf10237c2993c7dad7a8b39822",
+        "bytes": 331766
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        5
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5749767",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749767",
+        "sha256": "b0ea29f50268c5dfc687c80d7fb1175aed5f5277fff2a8415586f79ca4ada796",
+        "bytes": 327647
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        2
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795530",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795530",
+        "sha256": "08829d79783f47047b7edb6251042c4dc0ffc00cdf8bc531dc34cdea44f81a41",
+        "bytes": 368984
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        2
+      ],
+      "activePlayers": [
+        14,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5881240",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881240",
+        "sha256": "c1affe8d4178c517804f8c57210316ebedc7d92aa3c21f2ee03b6c49a0affca4",
+        "bytes": 342415
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        2
+      ],
+      "activePlayers": [
+        16,
+        14
+      ]
+    },
+    {
+      "matchId": "fotmob:5868144",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868144",
+        "sha256": "a15b813b11b57044323828d09c10f6016e14d89d06107ffa81902d79103e0b57",
+        "bytes": 319923
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        3
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5803003",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803003",
+        "sha256": "483d5d89978c9c688c6a74ba19e3d909569e3d9b6e5fc63684164b12ba28fe8a",
+        "bytes": 326395
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        3
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5803004",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803004",
+        "sha256": "aca35b046ff7ca575c6cbb9e5520fb77c213b7f6c567a990381b9433f63341ff",
+        "bytes": 291485
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5803006",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803006",
+        "sha256": "4009fd7e2853c00e5ff9d66fb6c67b6182e2ec62bc66fb18601a4870bfd17a3e",
+        "bytes": 307979
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        4,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5803007",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803007",
+        "sha256": "09ad75c9cde76628f22a68a427b73da4d1f8c4f16d0a503b8037e780c7d7e1c6",
+        "bytes": 332796
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5749764",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749764",
+        "sha256": "602bf424a505de21b3ef3c4f42777a1d4a802c0198d8aba06dd7d5c9d1d1f521",
+        "bytes": 319210
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        4,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868148",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868148",
+        "sha256": "d875700f2192d26c02dc8aa7ba98e478a28644fed3df060c3dee1bcc321c1119",
+        "bytes": 333951
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        2
+      ],
+      "activePlayers": [
+        14,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5749768",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749768",
+        "sha256": "cb134307536048bf14465a137adfac3789eb91705030d90dd2be39dfc472c0b2",
+        "bytes": 282579
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        0
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795528",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795528",
+        "sha256": "14263c160017e6204bd97a6ffb789734459e31fea4f78988efa51d1ba61617e6",
+        "bytes": 383571
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        1
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5868150",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868150",
+        "sha256": "93092de60fae8659c5111ecc9c8ac39852193a80328cc1f9c42add0998aa0526",
+        "bytes": 301010
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        1
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5803001",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803001",
+        "sha256": "8158f4f7bac53107295134fafe86b40108320b89e1c1957864106f3d8a001cd1",
+        "bytes": 298030
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        2
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5749766",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749766",
+        "sha256": "22c86a6d12a6604496c9f9fc7608540a3617ccfe0bca99b9ca67f87b1f138d20",
+        "bytes": 318249
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        0
+      ],
+      "activePlayers": [
+        15,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5795526",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795526",
+        "sha256": "36c1d2ba8b80818ec468b1af7d35f2f1868f825f2eb7a740c51e565aacdf2b60",
+        "bytes": 360958
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        1
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5795527",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795527",
+        "sha256": "bec0209c9e3ab99c786b749c8b89c980d521c0e74eacc3a0181c8dad62bdfe48",
+        "bytes": 337161
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        3
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795529",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795529",
+        "sha256": "1bb5ab2199754c1bb3bc174eb7d13e3d20cae8c2c3696fe164a44ea2abc9398b",
+        "bytes": 331915
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        2
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795534",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795534",
+        "sha256": "c62685bf35f0247467433cc983fa56a2dd71a50da44fa63c7de161f5d76e5b75",
+        "bytes": 318482
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        2
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5881235",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881235",
+        "sha256": "94a0235a6b798da8765914c438d56ab464fffa403142f8e0980142bdd1cbb96d",
+        "bytes": 311351
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        2
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868143",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868143",
+        "sha256": "851d803327eb2e4bea105fffe65b3f7d496816c12eae6e1121e2ed4844150bc7",
+        "bytes": 328335
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        5
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5803008",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803008",
+        "sha256": "45025a8418c1619ffa9a9f383854482fd4a8612e366fa073dd16fac72c517328",
+        "bytes": 323956
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        2
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5795525",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795525",
+        "sha256": "13007ccbd0e248ebd46289154c5c3e4bd33b31057d357ef87bcbe3f4f7722058",
+        "bytes": 371349
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        2
+      ],
+      "activePlayers": [
+        16,
+        14
+      ]
+    },
+    {
+      "matchId": "fotmob:5881237",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881237",
+        "sha256": "bc5decf58e29558a03dc94eff26cae0d007c98845bcffb8099450b0a974e19b2",
+        "bytes": 332357
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        4
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5749760",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749760",
+        "sha256": "cf6c62de6a4409c1445a6540046dca341a7957bc319d35085ff8234f399391e5",
+        "bytes": 321824
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        4,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868142",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868142",
+        "sha256": "04934f720aad523c98302a8b958bdd170f430879067e38ecfca6ed1dfd0b7584",
+        "bytes": 276362
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        2
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5881233",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881233",
+        "sha256": "9e143f32105d84bc3fc93b10b7771ab5bc7b7242f1f0ddc73b2651d04a6cec82",
+        "bytes": 352530
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        2
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5803005",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803005",
+        "sha256": "894e01312c9587df690ab526ab4a3b28b0280afc4dce8bf5d792c5d6204b7479",
+        "bytes": 308571
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        3
+      ],
+      "activePlayers": [
+        15,
+        14
+      ]
+    },
+    {
+      "matchId": "fotmob:5749762",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749762",
+        "sha256": "f17bbb27bf150c54fdca6c9c22da0122a0c1f5ca58fe98590dcdd6b28a3d3f7a",
+        "bytes": 301872
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868149",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868149",
+        "sha256": "13d5b09c4b0cd9310149468897bda6f98e3991cb452f643dd331f992624c31cd",
+        "bytes": 349275
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        4
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5749765",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749765",
+        "sha256": "ae89cdbaf55a8c0115f877b6f5ae9acb6a7e7cc4a9f6d31fe96b6d507c832d36",
+        "bytes": 297453
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        2
+      ],
+      "activePlayers": [
+        15,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5749761",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749761",
+        "sha256": "226ffacce94beba670656e13f3fe061166f9df958866c28a78546884702f1969",
+        "bytes": 317768
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868145",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868145",
+        "sha256": "257137c5a87e486587d8b86b3c047ee60ccf50b17a11a9527060d5537f9dc289",
+        "bytes": 279195
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        0
+      ],
+      "activePlayers": [
+        16,
+        13
+      ]
+    },
+    {
+      "matchId": "fotmob:5795539",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795539",
+        "sha256": "4ddd3d9d5d76bd71f211303ecfcbc23492f9d5993549147ab60c68c028a81445",
+        "bytes": 358992
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        0
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868239",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868239",
+        "sha256": "7b1694f8d478361942c790978fc929b9ea4ddfcc625a53edc8b1907c94ce563c",
+        "bytes": 323287
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        4
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795538",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795538",
+        "sha256": "6b8cd9d75fcab35232c270a545517a2d974e6e34089d7e75bf522724a3ca83c8",
+        "bytes": 367148
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        15,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5795540",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795540",
+        "sha256": "36ba2db6d466928c175e9e726b631b458900a421fc95dcf8fe15d8b456bb6efe",
+        "bytes": 345614
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        1
+      ],
+      "activePlayers": [
+        15,
+        14
+      ]
+    },
+    {
+      "matchId": "fotmob:5795541",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795541",
+        "sha256": "1910ebe5910d853fad13d0fe5e06816011f5dfd464f89af0ab358939f8151ce3",
+        "bytes": 367406
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        16,
+        13
+      ]
+    },
+    {
+      "matchId": "fotmob:5795542",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795542",
+        "sha256": "d22335aed4d7039d7d9b4412b03d09b1e328cb7fd51a3f36eba53f14f95d85ca",
+        "bytes": 319168
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        0
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795535",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795535",
+        "sha256": "bec8ab1d28532960ac2acb616036af66b435f815b124e174ac94fd5baaf50b19",
+        "bytes": 347594
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        0
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5795536",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795536",
+        "sha256": "ab79a0e06369df4db82719307a3d8d6fdf66b27670ca4e07ff987d99d947eefd",
+        "bytes": 364403
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795537",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795537",
+        "sha256": "2bf453a472e463b235e4eb718bd36efef5c21d7579fad3a96c00c19a4523300c",
+        "bytes": 351724
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        1
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795543",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795543",
+        "sha256": "1c70000d97af34eb550e4891878aa8694c9213d0a7679e387307a07c2182eeeb",
+        "bytes": 359989
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868237",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868237",
+        "sha256": "96d41602577d45a64ea8a2f66ad644d09694e223722a73c352ea04727c3a0985",
+        "bytes": 327157
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795544",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795544",
+        "sha256": "9058710523e278e5c5f605d60d22f734adaddea64c6e78b2ede973f716d87ef7",
+        "bytes": 328979
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        1
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5881244",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881244",
+        "sha256": "66c515d5a80e154dda3ac77b1b9326f11f167638465c6ec77b5ffca7409e0b92",
+        "bytes": 333035
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        0
+      ],
+      "activePlayers": [
+        14,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5803016",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803016",
+        "sha256": "fed5528645f232fed30299f6c219d0ffa35d23bef4f70a4e38fbb93a91f854c0",
+        "bytes": 316059
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        2
+      ],
+      "activePlayers": [
+        14,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5749771",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749771",
+        "sha256": "3a58d48e2d792c2e235479a5cbe25f8ac2cd6ac39cdc2838b87fa9da61efea21",
+        "bytes": 343218
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868151",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868151",
+        "sha256": "2e491d86dfa7079a63cda4c47498ecd177eacb67a2b15b93858eb21a29d7eaf1",
+        "bytes": 328913
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        2
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795548",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795548",
+        "sha256": "94d73e2d43988f3ea9775dc787e2162653c2b0352c11b63e8379c115218be057",
+        "bytes": 380945
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        0
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868157",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868157",
+        "sha256": "6af61b770329b7c3eab7f7f8b490841c5607c3b215484263f82a02c8cca178e2",
+        "bytes": 319715
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        2
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5749777",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749777",
+        "sha256": "374806d5b2d8b85a724b3e8194766faacdba7d95354e43eefaf3303bb02480bf",
+        "bytes": 288911
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5881242",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881242",
+        "sha256": "80da4ce30f3c9b4f5aa33ff1f6c2729a5236610daf342de3288ff48f4a04d038",
+        "bytes": 292827
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5881243",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881243",
+        "sha256": "5faea60f3c08f8cd93885d33da136de8ca6a182675d1938a4c2a1480c78f82c5",
+        "bytes": 358751
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        1
+      ],
+      "activePlayers": [
+        16,
+        14
+      ]
+    },
+    {
+      "matchId": "fotmob:5881247",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881247",
+        "sha256": "b0a3cf8cf3f45dfc940182bfa226288c68438f36d2865546fa54137a82e24179",
+        "bytes": 302264
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        1
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5881248",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881248",
+        "sha256": "212dad33c99659b0a758e2fb549ee7fcd7160d37db605d1ddab161a3ce59364f",
+        "bytes": 328859
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        3
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5881250",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881250",
+        "sha256": "1c95708d5a9c575886c93426139d2522f1eef5d4d7fe9dea215d904845fa6d85",
+        "bytes": 309433
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        2
+      ],
+      "activePlayers": [
+        16,
+        14
+      ]
+    },
+    {
+      "matchId": "fotmob:5795545",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795545",
+        "sha256": "22df6f18406eb8109e44bcb01415130ae1c0d3ec4fb1f9816754b15478aa8296",
+        "bytes": 348917
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        2
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795546",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795546",
+        "sha256": "832018e9d086f9347c31d1e3c688ac293f9c5a39186f9112b6d93fe153961403",
+        "bytes": 367182
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        3
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795550",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795550",
+        "sha256": "d099401b635dc43f0207fac4d12b9ba6f1b39832b5da2f9e2e0491d0873243b3",
+        "bytes": 322495
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868158",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868158",
+        "sha256": "4bfb94d613ffa7d8f74286d6fbe85d8ab574c045fb447eb4c43377663fe30eb6",
+        "bytes": 334068
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5803010",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803010",
+        "sha256": "7fa3ba377589ef3fb8e60f57d63d939295cdfaf504dc4b3bd3a41c72f6eac6c5",
+        "bytes": 334987
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795551",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795551",
+        "sha256": "d52deeb35fd95ff40f9d1b741046282453122254cd48941a452cd00cb7ca960f",
+        "bytes": 365531
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        1
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5749773",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749773",
+        "sha256": "b8a5b4558be23f9e1214c0b5ce84a5e74999633d40d617fbe7bf31baff3fd8f4",
+        "bytes": 393414
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        4,
+        4
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795553",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795553",
+        "sha256": "c6aac56ca387587ce43a4ef57f2681bc06b41e01d9455f422fb561d77dfc8715",
+        "bytes": 347417
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        0
+      ],
+      "activePlayers": [
+        15,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5881245",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881245",
+        "sha256": "ec28c01f41897c98fa5311e40ee3760896ce805a8e2965a940502fe415efb084",
+        "bytes": 347514
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868160",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868160",
+        "sha256": "44f1d887965af4a807ab045b45ae39804896202b4caba9300cee6817e9352a9e",
+        "bytes": 328261
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5803009",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803009",
+        "sha256": "0e55b23b8b44f5a9d2a5b722bfa130a16e185f6793d2c8e95ff61275909ebabc",
+        "bytes": 312274
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5803012",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803012",
+        "sha256": "68ab9295648938d978358df96ca03f43c5c6966456adcb4ec1359dfc811c9464",
+        "bytes": 281923
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5803013",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803013",
+        "sha256": "ffa50c8b4d43365bf67f506c4b445779781ec8cd2affe5f9ad6ebf3603fc0f0c",
+        "bytes": 251736
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        0
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5803015",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803015",
+        "sha256": "efd102eea796ab10b46cb470aa10ed0101d81b16fc9da906fc88f798defeab9d",
+        "bytes": 300291
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        2
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5749778",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749778",
+        "sha256": "53d2f3245e3311ac662f43aede4edfc9e2a34e1230fc72ade96295ad7afa62c2",
+        "bytes": 313436
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795547",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795547",
+        "sha256": "415957b4ed2908c141dfa68e67d835df040c98ce0da6085da3f2423b80a9ee1d",
+        "bytes": 356628
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868154",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868154",
+        "sha256": "cdc742537b50fed993303ddf43079ded2d65eab6ab3ad4e04327a58ba5e6f66e",
+        "bytes": 339305
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        4,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5749774",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749774",
+        "sha256": "bd3a1990b527a6a85761364f07bdac8c7e7a4b917cf0f12bfde9f34941aac374",
+        "bytes": 309894
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        2
+      ],
+      "activePlayers": [
+        14,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868156",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868156",
+        "sha256": "4b222ee904fa4e935b9204a57b8d82760cab0ed7ca35b0cdea378bdd17d1fbfd",
+        "bytes": 294335
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795549",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795549",
+        "sha256": "3f77f433d36b8755298082bd51ade3505700a774cb3026b651f628659d3cbd8a",
+        "bytes": 370044
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        2
+      ],
+      "activePlayers": [
+        13,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5795552",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795552",
+        "sha256": "4c6699a20046808b7eeb9c341fb6342529a81ec8901d3c9122c72965db98fdf1",
+        "bytes": 332280
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        1
+      ],
+      "activePlayers": [
+        16,
+        13
+      ]
+    },
+    {
+      "matchId": "fotmob:5803017",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803017",
+        "sha256": "40c7c7b07f9ac55db36bed2a37634508749a00e827349bc73ab28138bc025699",
+        "bytes": 283858
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        2
+      ],
+      "activePlayers": [
+        16,
+        14
+      ]
+    },
+    {
+      "matchId": "fotmob:5749776",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749776",
+        "sha256": "a30f2357bda62f1ca2f0adeb57ed7726d789d46c5e85245523b637e1cb5c2ac4",
+        "bytes": 322729
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        2
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5881249",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881249",
+        "sha256": "712b63948510014fe04bf96dba7941d967fc4265456279b95467a6682cd3c698",
+        "bytes": 320454
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868152",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868152",
+        "sha256": "8e56ac6fc8a86612c2606463b5b5ab65eef991f5d4020a93d722421db72bab50",
+        "bytes": 324121
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        1
+      ],
+      "activePlayers": [
+        15,
+        14
+      ]
+    },
+    {
+      "matchId": "fotmob:5803014",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803014",
+        "sha256": "b5bfa9145cc20a35fc518864012be3426b68f3e0984df2f80f2775a097fccca7",
+        "bytes": 324050
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        4,
+        3
+      ],
+      "activePlayers": [
+        15,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5795554",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5795554",
+        "sha256": "4ce284612915cb1c3909339e76404a05d605bf33509d8b7a4361417feb6a016d",
+        "bytes": 348279
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        1
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5881246",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5881246",
+        "sha256": "a508bf6758698bf1b95bfb8058411e1834e16da2abc5546b09964f3a5f158d3f",
+        "bytes": 361819
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        5,
+        2
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5749775",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749775",
+        "sha256": "acaaaa57f3526eebcbfb0e162918c193df596112089ccad665d774ed34686ac3",
+        "bytes": 310053
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        4,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868155",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868155",
+        "sha256": "ae52427e82082f840d64ed6af5ed7e245c407ece97059a6f146dd48d5d0b4351",
+        "bytes": 291886
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        3
+      ],
+      "activePlayers": [
+        14,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5803011",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5803011",
+        "sha256": "4780ef6d7354a4d742370a11f14554de4c4567eca19f2891498e77e3b0c1dd21",
+        "bytes": 306504
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        0
+      ],
+      "activePlayers": [
+        14,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5749770",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749770",
+        "sha256": "7ecc655de0a1934b3cde3600b25552c27e4cafba5365a4b995cb5eb5083eb301",
+        "bytes": 302105
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868153",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868153",
+        "sha256": "50c2fe2c32904b9d7f010518c9080ccbcf35d6b026760b90f11ef3f4077f4983",
+        "bytes": 358429
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        5,
+        6
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    },
+    {
+      "matchId": "fotmob:5749779",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749779",
+        "sha256": "9c9b06c0749fa29ca5987215131b8ad3b1de5469b5696d0c6fee646b61d3eec5",
+        "bytes": 342529
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5749772",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5749772",
+        "sha256": "12e7287b3241d8eecc20dade499a6d3e4ec5526f3d326ff5483cd2db0315bd53",
+        "bytes": 332541
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        1
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:5868159",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868159",
+        "sha256": "e9dfee2e710d469663182fe336b41fcf7b851c48afcb4a75c6457e5f3416a88c",
+        "bytes": 321150
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        6,
+        1
+      ],
+      "activePlayers": [
+        16,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6106419",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106419",
+        "sha256": "f61324ce96a1aef6727a58f4e95800ee3e3dfb350a7b109fa7e37262ff485293",
+        "bytes": 344888
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        2
+      ],
+      "activePlayers": [
+        15,
+        16
+      ]
+    },
+    {
+      "matchId": "fotmob:6106329",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106329",
+        "sha256": "37e50178e4bd5f23c395da864f450159c3140574ae30737e2a22f4780e34f6bf",
+        "bytes": 344798
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        4,
+        2
+      ],
+      "activePlayers": [
+        16,
+        15
+      ]
+    }
+  ],
+  "extendedContentReconciliation": "PASS",
+  "extendedContentChecks": [
+    "goal timeline score",
+    "eleven starters on both sides",
+    "unique provider player IDs",
+    "active player stats for both sides",
+    "shots on target for both sides",
+    "statistic adapter accepted all players"
+  ]
+}

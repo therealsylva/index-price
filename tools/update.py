@@ -77,6 +77,7 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=REPO_ROOT / "config/publication-v3.json",
     )
+    parser.add_argument("--allow-intraday", action="store_true", help="Allow a non-midnight UTC cutoff while preserving immutable publication dates.")
     parser.add_argument("--snapshot-shard-size", type=int, default=1_000)
     parser.add_argument("--movement-shard-size", type=int, default=1_000)
     parser.add_argument(
@@ -184,7 +185,7 @@ def main() -> None:
         for label, canonical in canonical_inputs.items():
             if supplied_inputs[label] != canonical.resolve():
                 raise RuntimeError(f"custom {label} is allowed only with --dry-run")
-    batch = load_batch_manifest(batch_path)
+    batch = load_batch_manifest(batch_path, allow_intraday=args.allow_intraday)
     publication = batch["asOf"][:10]
 
     final_publication = REPO_ROOT / "football" / publication
@@ -226,6 +227,7 @@ def main() -> None:
             "--output-dir", str(candidate),
             "--batch-manifest", str(batch_path),
             "--parameters", str(parameters),
+            *(["--allow-intraday"] if args.allow_intraday else []),
         ])
         run([
             sys.executable,

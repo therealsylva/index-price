@@ -105,7 +105,7 @@ async function main(){
     module('apps/api/src/trading-runtime-client.js'),
   ]);
   const bundle=loadCurrentPublicPrices(source);
-  if(bundle.manifestHash!=='4a8e70b4d16901ee387e49e54cf81371d63784c2528810a4fd8cccd6f5448651'||Date.parse(bundle.manifest.asOf)!==Date.parse('2026-11-26T00:00:00Z')||bundle.manifest.snapshotRows!==12407||bundle.manifest.movementRows!==20415)
+  if(bundle.manifestHash!=='b9710609a3908a7eadd2baca11e95b3609d4aa3265e449dd7725f1e50d7ec48e'||Date.parse(bundle.manifest.asOf)!==Date.parse('2026-12-08T20:00:00Z')||bundle.manifest.snapshotRows!==12418||bundle.manifest.movementRows!==24715)
     throw Error('unexpected_verified_index_release');
   const ready=await fetch('http://127.0.0.1:3000/ready',{signal:AbortSignal.timeout(10000)});
   const state=await ready.json();

@@ -272,6 +272,7 @@ def parse_args():
         default=REPO_ROOT / "config/native-policy-v2.json",
         help="RC3.1.1 parameter package whose hash is bound into the receipt.",
     )
+    parser.add_argument("--allow-intraday", action="store_true", help="Allow a non-midnight UTC cut for a batch publication.")
     parser.add_argument("--manual-match", action="store_true", help="Admin-verified intraday intake; deduplicate by match identity, with per-entity chronology fences.")
     parser.add_argument("--basis", type=Path, help="Verified compact projection of the sealed calibration archive.")
     parser.add_argument("--manual-baselines", type=Path, help="Frozen comparison statistics from earlier verified matches.")
@@ -930,7 +931,7 @@ def main():
 
     args = parse_args()
     batch_manifest_path = args.batch_manifest.resolve()
-    batch_manifest = load_batch_manifest(batch_manifest_path, allow_intraday=args.manual_match)
+    batch_manifest = load_batch_manifest(batch_manifest_path, allow_intraday=args.manual_match or args.allow_intraday)
     basis = load_json(args.basis.resolve()) if args.basis else None
     if basis is not None and basis.get("schema") != "blackbook.index.live-calibration-basis.v1":
         raise ValueError("unsupported live calibration basis")
