@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Prepare one BlackBook football index review PR from a reconciled input batch.
+
+Run from a dedicated clone with Python 3.11+, Node 22+, Git, and (for
+--open-pr) an authenticated gh CLI. Keep the sealed calibration archive,
+provider JSON and batch input outside the checkout. No provider polling or
+live publishing is performed here. A scheduler may invoke this only after
+its approved feed has supplied a complete, reconciled batch.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+REPO = "therealsylva/index-price"
+REPO_URL = "https://github.com/" + REPO + ".git"
+REVIEW_BRANCH = "automation/index-price-review"
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def run(cwd: Path, *argv: str) -> str:
+    return subprocess.check_output(argv, cwd=cwd, text=True).strip()
+
+
+def execute(cwd: Path, *argv: str) -> None:
+    subprocess.run(argv, cwd=cwd, check=True)
+
+
+def timestamp(value: str) -> datetime:
+    if not isinstance(value, str) or not value.endswith("Z"):
+        raise ValueError("expected a UTC timestamp ending in Z")
+    return datetime.fromisoformat(value)
+
+
+def candidate_paths(paths: list[str], day: str) -> None:
+    if not {"football/current.json", "state/current.json"}.issubset(paths):
+        raise ValueError("the candidate did not advance both canonical pointers")
+    scopes = tuple(f"{directory}/{day}/" for directory in ("football", "state", "updates"))
+    for name in paths:
+        if name not in {"football/current.json", "state/current.json"} and not name.startswith(scopes):
+            raise ValueError("unexpected changed path: " + name)
+
+
+def validate_batch(batch: dict, pointer: dict) -> str:
+    if batch.get("schema") != "blackbook.index.update-batch.v1" or batch.get("provider") != "fotmob":
+        raise ValueError("expected the existing v1 FotMob-compatible batch format")
+    start, end = timestamp(batch["from"]), timestamp(batch["asOf"])
+    if start != timestamp(pointer["asOf"]):
+        raise ValueError("stale batch: reconcile it from the current main checkpoint")
+    if not start < end <= datetime.now(timezone.utc):
+        raise ValueError("batch cutoff must advance the checkpoint and not be in the future")
+    day = end.date().isoformat()
+    if day == pointer["publication"]:
+        raise ValueError("the repo currently permits one immutable publication per UTC date")
+    ids = batch["expectedMatchIds"]
+    if (not isinstance(ids, list) or not ids
+            or any(not isinstance(i, str) or not re.fullmatch(r"fotmob:[0-9]+", i) for i in ids)
+            or len(ids) != len(set(ids))):
+        raise ValueError("expected a nonempty list of unique FotMob match IDs")
+    return day
+
+
+def main() -> None:
+    args = argparse.ArgumentParser(description=__doc__)
+    for flag in ("batch", "matches", "archive-root"):
+        args.add_argument("--" + flag, type=Path, required=True)
+    args.add_argument("--open-pr", action="store_true", help="open a draft PR, never merge")
+    opts = args.parse_args()
+    batch_path, matches, archive = (p.resolve(strict=True) for p in
+                                    (opts.batch, opts.matches, opts.archive_root))
+    if not batch_path.is_file() or not matches.is_dir() or not archive.is_dir():
+        raise ValueError("expected a manifest file, match directory and archive directory")
+    if any(p.is_relative_to(ROOT) for p in (batch_path, matches, archive)):
+        raise ValueError("all source inputs must stay outside the checkout")
+    if run(ROOT, "git", "remote", "get-url", "origin") not in {
+        REPO_URL, REPO_URL.removesuffix(".git"), f"git@github.com:{REPO}.git",
+    }:
+        raise ValueError("origin is not the canonical BlackBook index-price repository")
+    batch = json.loads(batch_path.read_text(encoding="utf-8"))
+    execute(ROOT, "git", "fetch", "--no-tags", REPO_URL, "refs/heads/main")
+    base = run(ROOT, "git", "rev-parse", "FETCH_HEAD")
+    ref = "refs/heads/" + REVIEW_BRANCH
+    if opts.open_pr:
+        execute(ROOT, "gh", "auth", "status", "--hostname", "github.com")
+        if run(ROOT, "git", "ls-remote", "--heads", REPO_URL, ref):
+            raise ValueError("review branch already exists; inspect its PR before another batch")
+    with tempfile.TemporaryDirectory(prefix="blackbook-index-review-") as temp:
+        checkout = Path(temp) / "checkout"
+        execute(ROOT, "git", "worktree", "add", "--detach", str(checkout), base)
+        try:
+            pointer = json.loads((checkout / "football/current.json").read_text(encoding="utf-8"))
+            day = validate_batch(batch, pointer)
+            update = (sys.executable, "tools/update.py", "--batch", str(batch_path),
+                      "--matches", str(matches), "--archive-root", str(archive))
+            execute(checkout, *update, "--dry-run")
+            if not opts.open_pr:
+                print("Dry run passed. No branch, PR or deployment was created.")
+                return
+            execute(checkout, *update)
+            execute(checkout, "git", "add", "--", "football/current.json", "state/current.json",
+                    "football/" + day, "state/" + day, "updates/" + day)
+            candidate_paths(run(checkout, "git", "diff", "--cached", "--name-only").splitlines(), day)
+            if run(checkout, "git", "diff", "--name-only") or run(
+                checkout, "git", "ls-files", "--others", "--exclude-standard"
+            ):
+                raise ValueError("unstaged candidate changes; refusing to open a PR")
+            execute(checkout, "npm", "test")
+            main = run(checkout, "git", "ls-remote", REPO_URL, "refs/heads/main").split()
+            if not main or main[0] != base:
+                raise ValueError("main advanced during verification; re-reconcile the batch")
+            title = f"Review football index update through {batch['asOf']}"
+            execute(checkout, "git", "commit", "-m", title)
+            # Empty expected SHA is a create-only lease: never overwrite a review branch.
+            execute(checkout, "git", "push", f"--force-with-lease={ref}:", REPO_URL, f"HEAD:{ref}")
+            execute(checkout, "gh", "pr", "create", "--repo", REPO, "--base", "main",
+                    "--head", REVIEW_BRANCH, "--draft", "--title", title, "--body",
+                    f"**PR only.** No merge or production publish. "
+                    f"Verified {len(batch['expectedMatchIds'])} declared completed matches. "
+                    f"Review the audit under `updates/{day}/`.")
+        finally:
+            execute(ROOT, "git", "worktree", "remove", "--force", str(checkout))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
+        sys.exit(f"Index review worker stopped: {exc}")
