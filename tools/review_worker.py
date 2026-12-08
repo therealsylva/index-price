@@ -47,13 +47,13 @@ def candidate_paths(paths: list[str], day: str) -> None:
             raise ValueError("unexpected changed path: " + name)
 
 
-def validate_batch(batch: dict, pointer: dict) -> str:
+def validate_batch(batch: dict, pointer: dict, *, now: datetime | None = None) -> str:
     if batch.get("schema") != "blackbook.index.update-batch.v1" or batch.get("provider") != "fotmob":
         raise ValueError("expected the existing v1 FotMob-compatible batch format")
     start, end = timestamp(batch["from"]), timestamp(batch["asOf"])
     if start != timestamp(pointer["asOf"]):
         raise ValueError("stale batch: reconcile it from the current main checkpoint")
-    if not start < end <= datetime.now(timezone.utc):
+    if not start < end <= (now if now is not None else datetime.now(timezone.utc)):
         raise ValueError("batch cutoff must advance the checkpoint and not be in the future")
     day = end.date().isoformat()
     if day == pointer["publication"]:
@@ -64,6 +64,39 @@ def validate_batch(batch: dict, pointer: dict) -> str:
             or len(ids) != len(set(ids))):
         raise ValueError("expected a nonempty list of unique FotMob match IDs")
     return day
+
+
+def updater_flags(cwd: Path, batch: dict) -> tuple[str, ...]:
+    """Use the checked-out updater's intraday mode only when required."""
+    if all(timestamp(batch[key]).time() == datetime.min.time() for key in ("from", "asOf")):
+        return ()
+    help_text = run(cwd, sys.executable, "tools/update.py", "--help")
+    if not re.search(r"(?<![\w-])--allow-intraday(?![\w-])", help_text):
+        raise ValueError("canonical updater does not support an intraday checkpoint")
+    return ("--allow-intraday",)
+
+
+def verify_completed_inputs(directory: Path, batch: dict) -> None:
+    """Treat independently reconciled fixture IDs as mandatory, even if still live."""
+    expected = set(batch["expectedMatchIds"])
+    start, end = timestamp(batch["from"]), timestamp(batch["asOf"])
+    finished = set()
+    for path in sorted(directory.glob("*.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        general = payload.get("general") or {}
+        match_id = "fotmob:" + str(general.get("matchId"))
+        if match_id not in expected:
+            continue
+        if match_id in finished:
+            raise ValueError(f"duplicate payload for {match_id}")
+        if general.get("finished") is not True:
+            raise ValueError(f"expected fixture {match_id} is not confirmed finished")
+        kickoff = datetime.fromisoformat(general["matchTimeUTCDate"])
+        if kickoff.tzinfo is None or not start <= kickoff < end:
+            raise ValueError(f"expected fixture {match_id} is outside the kickoff window")
+        finished.add(match_id)
+    if finished != expected:
+        raise ValueError("missing completed fixture payloads: " + ", ".join(sorted(expected - finished)))
 
 
 def main() -> None:
@@ -96,8 +129,10 @@ def main() -> None:
         try:
             pointer = json.loads((checkout / "football/current.json").read_text(encoding="utf-8"))
             day = validate_batch(batch, pointer)
+            verify_completed_inputs(matches, batch)
             update = (sys.executable, "tools/update.py", "--batch", str(batch_path),
-                      "--matches", str(matches), "--archive-root", str(archive))
+                      "--matches", str(matches), "--archive-root", str(archive),
+                      *updater_flags(checkout, batch))
             execute(checkout, *update, "--dry-run")
             if not opts.open_pr:
                 print("Dry run passed. No branch, PR or deployment was created.")
