@@ -6,17 +6,15 @@ This repository owns the repeatable path from a declared batch of completed
 sporting data to the next canonical price publication. A routine update should
 require new data plus a batch manifest—not a new date-specific program.
 
-The current publication is **26 November 2026, 00:00 UTC**. It advances the
-November 23 checkpoint using 21 completed matches played November 23–25:
-three domestic league matches and 18 Champions League matches. The batch
-produces 628 new movements, 20,415 cumulative movements and 12,407 price rows.
-It recalculates 42 clubs and 586 players and holds 63 unresolved player
-appearances for identity verification.
+The current publication is **8 December 2026, 20:00 UTC**. It advances the
+November 26 checkpoint with 146 completed matches, including the two early
+Champions League fixtures on December 8. It adds 4,303 movements for 24,718
+cumulative movements and 12,418 price rows. It recalculates 154 clubs and
+2,330 players and holds 544 unresolved player appearances.
 
-The source audit checks daily listings against league fixtures and detailed
-match identities, results, goal timelines, lineups and player statistics.
-The November 26 Europa League and Conference League fixtures fall after
-this cutoff.
+The seven Champions League matches kicking off at the cutoff belong to the
+next update. The source audit reconciles league schedules, independent daily
+results, match details, goal timelines, lineups, and player statistics.
 
 The calculator covers the five top domestic leagues and all stages of the
 Champions League, Europa League and Conference League, including qualification.
