@@ -56,14 +56,14 @@ class ReviewWorkerTest(unittest.TestCase):
         now = datetime(2026, 12, 9, 0, 1, tzinfo=timezone.utc)
         self.assertEqual(validate_batch(self.batch, self.pointer, now=now), "2026-12-09")
         with patch("review_worker.run", return_value="  --allow-intraday  Allow non-midnight UTC"):
-            self.assertEqual(updater_flags(Path("."), self.batch), ("--allow-intraday",))
+            self.assertEqual(updater_flags(Path("."), self.batch, "standard"), ("--allow-intraday",))
         with patch("review_worker.run", return_value="  --dry-run"):
             with self.assertRaisesRegex(ValueError, "does not support"):
-                updater_flags(Path("."), self.batch)
+                updater_flags(Path("."), self.batch, "standard")
 
     def test_midnight_batch_does_not_probe_for_flag(self):
         with patch("review_worker.run") as run:
-            self.assertEqual(updater_flags(Path("."), self.batch), ())
+            self.assertEqual(updater_flags(Path("."), self.batch, "standard"), ())
             run.assert_not_called()
 
     def test_unresolved_or_missing_fixture_holds_cutoff(self):
@@ -81,3 +81,19 @@ class ReviewWorkerTest(unittest.TestCase):
             general["finished"] = True
             path.write_text(json.dumps({"general": general}))
             verify_completed_inputs(root, self.batch)
+
+    def test_prior_baseline_selected_for_intraday_successor(self):
+        self.batch.update({"from": "2026-12-08T20:00:00Z", "asOf": "2026-12-09T00:00:00Z"})
+        help_text = "  --allow-intraday   --use-prior-baselines "
+        with patch("review_worker.run", return_value=help_text) as probe:
+            self.assertEqual(updater_flags(Path("."), self.batch, "prior-matches"),
+                             ("--allow-intraday", "--use-prior-baselines"))
+            probe.assert_called_once()
+        with patch("review_worker.run", return_value="  --allow-intraday --use-prior-baselines-extra"):
+            with self.assertRaisesRegex(ValueError, "prior-match baselines"):
+                updater_flags(Path("."), self.batch, "prior-matches")
+
+    def test_prior_baseline_selected_for_midnight_batch(self):
+        with patch("review_worker.run", return_value="  --use-prior-baselines"):
+            self.assertEqual(updater_flags(Path("."), self.batch, "prior-matches"),
+                             ("--use-prior-baselines",))
