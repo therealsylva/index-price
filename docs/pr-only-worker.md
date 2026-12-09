@@ -10,8 +10,11 @@ From a dedicated checkout of this repository, with Python 3.11+ and Node.js 22+:
 python3 tools/review_worker.py \
   --batch /secure-input/batch.json \
   --matches /secure-input/matches \
-  --archive-root /secure-input/calibration
+  --archive-root /secure-input/calibration \
+  --baseline-mode prior-matches
 ```
+
+The example explicitly selects the verified prior-match comparison mode used by PR #21. Select `standard` only when that comparison mode has been approved for the input batch; select `prior-matches` when the approved calculation uses the checked-in verified comparison population. Do not infer either mode from batch size. The worker refuses an unsupported mode and logs the selection in shadow output and the review PR.
 
 Use absolute paths outside the checkout. The batch starts at the current `main` checkpoint. Its expected match IDs must come from fixture reconciliation, not merely listing whatever data files arrived. Keep raw JSON and the archive out of GitHub. Check archive checksums at provisioning.
 
