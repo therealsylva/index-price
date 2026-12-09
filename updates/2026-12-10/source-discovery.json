@@ -1,0 +1,453 @@
+{
+  "schema": "blackbook.index.source-discovery.v1",
+  "sources": [
+    {
+      "url": "https://www.fotmob.com/en/leagues/42/matches/champions-league",
+      "sha256": "2974c3dae76be42bd59ddb1dd22efca64c07b52036c25ce8d03133a87912e6e3"
+    },
+    {
+      "url": "https://www.fotmob.com/en/leagues/87/matches/laliga",
+      "sha256": "043fbc2dac6e881d7027016a4c36af4ec0f0f49fea395af6acf5304d37c37daa"
+    },
+    {
+      "url": "https://www.theguardian.com/football/live/2026/dec/09/liverpool-v-porto-champions-league-live",
+      "role": "Champions League final scores"
+    },
+    {
+      "url": "https://cadenaser.com/nacional/2026/12/09/rayo-vallecano-0-5-athletic-club-resumen-resultado-y-goles-del-partido-de-la-jornada-8-de-laliga-ea-sports-cadena-ser/",
+      "role": "LaLiga final score"
+    }
+  ],
+  "eligibleMatches": [
+    {
+      "id": "6106301",
+      "pageUrl": "/matches/real-betis-vs-como/2wxn08#6106301",
+      "opponent": {
+        "id": "8603",
+        "name": "Real Betis",
+        "score": 0
+      },
+      "home": {
+        "id": "8603",
+        "name": "Real Betis",
+        "score": 0
+      },
+      "away": {
+        "id": "10171",
+        "name": "Como",
+        "score": 0
+      },
+      "displayTournament": true,
+      "notStarted": false,
+      "tournament": {
+        "stage": ""
+      },
+      "status": {
+        "utcTime": "2026-12-09T17:45:00.000Z",
+        "halfs": {
+          "firstHalfStarted": "09.12.2026 18:45:37",
+          "secondHalfStarted": "09.12.2026 19:47:30"
+        },
+        "periodLength": 45,
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "0 - 0",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      }
+    },
+    {
+      "id": "6106395",
+      "pageUrl": "/matches/slovan-bratislava-vs-shakhtar-donetsk/21ts92#6106395",
+      "opponent": {
+        "id": "6019",
+        "name": "Slovan Bratislava",
+        "score": 0
+      },
+      "home": {
+        "id": "6019",
+        "name": "Slovan Bratislava",
+        "score": 0
+      },
+      "away": {
+        "id": "9728",
+        "name": "Shakhtar Donetsk",
+        "score": 3
+      },
+      "displayTournament": true,
+      "notStarted": false,
+      "tournament": {
+        "stage": ""
+      },
+      "status": {
+        "utcTime": "2026-12-09T17:45:00.000Z",
+        "halfs": {
+          "firstHalfStarted": "09.12.2026 18:45:10",
+          "secondHalfStarted": "09.12.2026 19:46:57"
+        },
+        "periodLength": 45,
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "0 - 3",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      }
+    },
+    {
+      "id": "6106258",
+      "pageUrl": "/matches/real-madrid-vs-arsenal/2tfkqo#6106258",
+      "opponent": {
+        "id": "9825",
+        "name": "Arsenal",
+        "score": 2
+      },
+      "home": {
+        "id": "9825",
+        "name": "Arsenal",
+        "score": 2
+      },
+      "away": {
+        "id": "8633",
+        "name": "Real Madrid",
+        "score": 4
+      },
+      "displayTournament": true,
+      "notStarted": false,
+      "tournament": {
+        "stage": ""
+      },
+      "status": {
+        "utcTime": "2026-12-09T20:00:00.000Z",
+        "halfs": {
+          "firstHalfStarted": "09.12.2026 21:00:45",
+          "secondHalfStarted": "09.12.2026 22:05:27"
+        },
+        "periodLength": 45,
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "2 - 4",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      }
+    },
+    {
+      "id": "6106270",
+      "pageUrl": "/matches/inter-vs-borussia-dortmund/2t2j4i#6106270",
+      "opponent": {
+        "id": "9789",
+        "name": "Dortmund",
+        "score": 2
+      },
+      "home": {
+        "id": "9789",
+        "name": "Dortmund",
+        "score": 2
+      },
+      "away": {
+        "id": "8636",
+        "name": "Inter",
+        "score": 1
+      },
+      "displayTournament": true,
+      "notStarted": false,
+      "tournament": {
+        "stage": ""
+      },
+      "status": {
+        "utcTime": "2026-12-09T20:00:00.000Z",
+        "halfs": {
+          "firstHalfStarted": "09.12.2026 21:01:30",
+          "secondHalfStarted": "09.12.2026 22:06:54"
+        },
+        "periodLength": 45,
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "2 - 1",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      }
+    },
+    {
+      "id": "6106407",
+      "pageUrl": "/matches/fenerbahce-vs-lask/2vsqgh#6106407",
+      "opponent": {
+        "id": "9977",
+        "name": "LASK",
+        "score": 2
+      },
+      "home": {
+        "id": "9977",
+        "name": "LASK",
+        "score": 2
+      },
+      "away": {
+        "id": "8695",
+        "name": "Fenerbahçe",
+        "score": 2
+      },
+      "displayTournament": true,
+      "notStarted": false,
+      "tournament": {
+        "stage": ""
+      },
+      "status": {
+        "utcTime": "2026-12-09T20:00:00.000Z",
+        "halfs": {
+          "firstHalfStarted": "09.12.2026 21:00:22",
+          "secondHalfStarted": "09.12.2026 22:02:49"
+        },
+        "periodLength": 45,
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "2 - 2",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      }
+    },
+    {
+      "id": "6106415",
+      "pageUrl": "/matches/bodoglimt-vs-lens/2dxuyl#6106415",
+      "opponent": {
+        "id": "8588",
+        "name": "Lens",
+        "score": 4
+      },
+      "home": {
+        "id": "8588",
+        "name": "Lens",
+        "score": 4
+      },
+      "away": {
+        "id": "8402",
+        "name": "Bodø/Glimt",
+        "score": 0
+      },
+      "displayTournament": true,
+      "notStarted": false,
+      "tournament": {
+        "stage": ""
+      },
+      "status": {
+        "utcTime": "2026-12-09T20:00:00.000Z",
+        "halfs": {
+          "firstHalfStarted": "09.12.2026 21:01:10",
+          "secondHalfStarted": "09.12.2026 22:03:43"
+        },
+        "periodLength": 45,
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "4 - 0",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      }
+    },
+    {
+      "id": "6106247",
+      "pageUrl": "/matches/liverpool-vs-fc-porto/2t1qoh#6106247",
+      "opponent": {
+        "id": "8650",
+        "name": "Liverpool",
+        "score": 1
+      },
+      "home": {
+        "id": "8650",
+        "name": "Liverpool",
+        "score": 1
+      },
+      "away": {
+        "id": "9773",
+        "name": "FC Porto",
+        "score": 2
+      },
+      "displayTournament": true,
+      "notStarted": false,
+      "tournament": {
+        "stage": ""
+      },
+      "status": {
+        "utcTime": "2026-12-09T20:00:00.000Z",
+        "halfs": {
+          "firstHalfStarted": "09.12.2026 21:01:53",
+          "secondHalfStarted": "09.12.2026 22:03:54"
+        },
+        "periodLength": 45,
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "1 - 2",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      }
+    },
+    {
+      "id": "6106302",
+      "pageUrl": "/matches/psv-eindhoven-vs-atletico-madrid/2ueh59#6106302",
+      "opponent": {
+        "id": "8640",
+        "name": "PSV Eindhoven",
+        "score": 1
+      },
+      "home": {
+        "id": "8640",
+        "name": "PSV Eindhoven",
+        "score": 1
+      },
+      "away": {
+        "id": "9906",
+        "name": "Atlético Madrid",
+        "score": 1
+      },
+      "displayTournament": true,
+      "notStarted": false,
+      "tournament": {
+        "stage": ""
+      },
+      "status": {
+        "utcTime": "2026-12-09T20:00:00.000Z",
+        "halfs": {
+          "firstHalfStarted": "09.12.2026 21:00:14",
+          "secondHalfStarted": "09.12.2026 22:05:26"
+        },
+        "periodLength": 45,
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "1 - 1",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      }
+    },
+    {
+      "id": "6106399",
+      "pageUrl": "/matches/lille-vs-vfb-stuttgart/2yfr5h#6106399",
+      "opponent": {
+        "id": "10269",
+        "name": "VfB Stuttgart",
+        "score": 0
+      },
+      "home": {
+        "id": "10269",
+        "name": "VfB Stuttgart",
+        "score": 0
+      },
+      "away": {
+        "id": "8639",
+        "name": "Lille",
+        "score": 1
+      },
+      "displayTournament": true,
+      "notStarted": false,
+      "tournament": {
+        "stage": ""
+      },
+      "status": {
+        "utcTime": "2026-12-09T20:00:00.000Z",
+        "halfs": {
+          "firstHalfStarted": "09.12.2026 21:00:21",
+          "secondHalfStarted": "09.12.2026 22:01:36"
+        },
+        "periodLength": 45,
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "0 - 1",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      }
+    },
+    {
+      "id": "5868088",
+      "pageUrl": "/matches/athletic-club-vs-rayo-vallecano/2avs59#5868088",
+      "opponent": {
+        "id": "8370",
+        "name": "Rayo Vallecano",
+        "score": 0
+      },
+      "home": {
+        "id": "8370",
+        "name": "Rayo Vallecano",
+        "score": 0
+      },
+      "away": {
+        "id": "8315",
+        "name": "Athletic Club",
+        "score": 5
+      },
+      "displayTournament": true,
+      "notStarted": false,
+      "tournament": {
+        "stage": ""
+      },
+      "status": {
+        "utcTime": "2026-12-09T19:00:00.000Z",
+        "halfs": {
+          "firstHalfStarted": "10.10.2026 14:02:27",
+          "secondHalfStarted": "09.12.2026 20:48:00"
+        },
+        "periodLength": 45,
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "0 - 5",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      }
+    }
+  ]
+}

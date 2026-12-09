@@ -1,11 +1,11 @@
 # Apply the verified index release to the native backend
 
-This operator helper applies the verified December 9, 2026 release
-(the seven remaining December 8 Champions League matches) to native PostgreSQL and the
-active trading contracts. It does not read or import market-history CSVs.
+This helper applies the verified 9 December 2026, 22:04 UTC release
+(all nine Champions League fixtures and one LaLiga fixture) to native PostgreSQL
+and the active trading contracts. It does not read or import market-history CSVs.
 
 Run the pinned helper from a checkout/archive containing football/current.json
-and football/2026-12-09. The deployed native backend must be available at
+and football/2026-12-10. The deployed native backend must be available at
 /opt/blackbook/index-backend; /etc/blackbook/native.json supplies DATABASE_URL
 and the existing internal API/runtime tokens. No Supabase data key is required.
 
@@ -24,7 +24,7 @@ The planner verifies all 38 contracts. The existing CSV-pricing adapter clamps
 execution marks inside each current band with quote room on both sides. No CSV
 history is imported, regenerated or rewritten by this deployment.
 
-The helper validates the 12,418 price rows and 24,925 movement records before
+The helper validates the 12,419 price rows and 25,237 movement records before
 writing. It plans base and pair bands from the verified snapshot, validates each
 correction with the backend's normal market-publication validator, and checks
 the current runtime version/hash fences for all 38 markets.
@@ -61,5 +61,5 @@ BLACKBOOK_NATIVE_BACKEND_ROOT=/opt/blackbook/index-backend \
 Tests cover exact base/pair bands, version fences, live/newer-source rejection,
 partial/no-op retries, official-feed-before-queue ordering, runtime preflight,
 pending timeout and final matching-engine verification. This helper applies
-the reviewed December 9 release, bound to its exact manifest hash. It does not
+the reviewed December 9 post-match release, bound to its exact manifest hash. It does not
 fetch additional matches.

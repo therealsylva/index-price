@@ -1,0 +1,246 @@
+{
+  "schema": "blackbook.index.source-preflight.v1",
+  "leagueDailyReconciliation": "PASS",
+  "sourceDetailFormat": "FotMob embedded match data",
+  "extendedContentReconciliation": "PASS",
+  "extendedContentChecks": [
+    "goal timeline",
+    "confirmed starting lineups",
+    "unique player IDs",
+    "at least eleven active players per side",
+    "shots on target",
+    "full-time scores cross-checked independently"
+  ],
+  "matches": [
+    {
+      "matchId": "fotmob:6106301",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106301",
+        "sha256": "8d52ffc6126a4716a971b2e33c3ed60afb7874d2a05069e73f87279d046c2a6a",
+        "bytes": 284559,
+        "pageSha256": "643aff24659f34d0b12cb8e2b49b1b8929c6648d0f86f53c4aa73c362c70cb5d"
+      },
+      "identityResultKickoffReconciled": true,
+      "fullTimeUtc": "2026-12-09T19:40:40+00:00",
+      "goals": [
+        0,
+        0
+      ],
+      "activePlayers": [
+        16,
+        15
+      ],
+      "shotsOnTarget": [
+        0,
+        3
+      ]
+    },
+    {
+      "matchId": "fotmob:6106395",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106395",
+        "sha256": "f993a1cc252f3910e86b59c25e150867e5f0351fee62e24926c2442d1530d48e",
+        "bytes": 292012,
+        "pageSha256": "8fef7419906cb0484a384b7ec9d1462966dbf08526720f1894c4017be8a97d3e"
+      },
+      "identityResultKickoffReconciled": true,
+      "fullTimeUtc": "2026-12-09T19:34:17+00:00",
+      "goals": [
+        0,
+        3
+      ],
+      "activePlayers": [
+        16,
+        16
+      ],
+      "shotsOnTarget": [
+        1,
+        7
+      ]
+    },
+    {
+      "matchId": "fotmob:6106258",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106258",
+        "sha256": "e38337cc958b611a56730291e7af34b87c2e1380cbe83a9a98c588f33d8a4808",
+        "bytes": 304137,
+        "pageSha256": "a95826c42142f19f2ab24cf4196060a15e3fdee2c327eb9c243980bce8d12656"
+      },
+      "identityResultKickoffReconciled": true,
+      "fullTimeUtc": "2026-12-09T21:53:54+00:00",
+      "goals": [
+        2,
+        4
+      ],
+      "activePlayers": [
+        16,
+        13
+      ],
+      "shotsOnTarget": [
+        3,
+        6
+      ]
+    },
+    {
+      "matchId": "fotmob:6106270",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106270",
+        "sha256": "ae408b8c6950153f99886644b2ba4464ed19edd8a2ab2c6988c3b9553a219a15",
+        "bytes": 279580,
+        "pageSha256": "378220368327e3a8d6cd56fc539a2ae83fb7bef40b9525e0835d1ece08b89c4c"
+      },
+      "identityResultKickoffReconciled": true,
+      "fullTimeUtc": "2026-12-09T21:58:13+00:00",
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        15,
+        16
+      ],
+      "shotsOnTarget": [
+        5,
+        4
+      ]
+    },
+    {
+      "matchId": "fotmob:6106407",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106407",
+        "sha256": "df337f8dfb471ed8cd68a6328880c596cd25850598d6c29bbaafc3662335a413",
+        "bytes": 323114,
+        "pageSha256": "19d08e513d267c38f3e917cbee1b03343b4dd7108bcd74779d1fc5cd01da1e4a"
+      },
+      "identityResultKickoffReconciled": true,
+      "fullTimeUtc": "2026-12-09T21:50:54+00:00",
+      "goals": [
+        2,
+        2
+      ],
+      "activePlayers": [
+        15,
+        15
+      ],
+      "shotsOnTarget": [
+        6,
+        5
+      ]
+    },
+    {
+      "matchId": "fotmob:6106415",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106415",
+        "sha256": "e8b06247e7fdacc925d6d3e25383eb3dabb59c0729d80a91fd2473246dcb6833",
+        "bytes": 288491,
+        "pageSha256": "219f8d8cf00f9ff8cd1b6d0d928c32b156bc75944f9abe87e2dca00501d462f8"
+      },
+      "identityResultKickoffReconciled": true,
+      "fullTimeUtc": "2026-12-09T21:50:58+00:00",
+      "goals": [
+        4,
+        0
+      ],
+      "activePlayers": [
+        16,
+        16
+      ],
+      "shotsOnTarget": [
+        7,
+        2
+      ]
+    },
+    {
+      "matchId": "fotmob:6106247",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106247",
+        "sha256": "5cad7f018645fbc71df7dae77e633c7268e8320c67ed51d590ab8a18b487f6a7",
+        "bytes": 327500,
+        "pageSha256": "3fb8b7adef7913d1d5dfef91e635fce4be07b4433a8383861c96c557236831eb"
+      },
+      "identityResultKickoffReconciled": true,
+      "fullTimeUtc": "2026-12-09T21:52:09+00:00",
+      "goals": [
+        1,
+        2
+      ],
+      "activePlayers": [
+        16,
+        16
+      ],
+      "shotsOnTarget": [
+        7,
+        3
+      ]
+    },
+    {
+      "matchId": "fotmob:6106302",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106302",
+        "sha256": "895e069236d8adb7a87ff7299bcd7dcdfe1a707affcd3122968c0871553f8d24",
+        "bytes": 286098,
+        "pageSha256": "807ff413ede9bf9d9c0f5ebe3d43af22976beb2385adfeea5505abba6d534ea5"
+      },
+      "identityResultKickoffReconciled": true,
+      "fullTimeUtc": "2026-12-09T21:54:55+00:00",
+      "goals": [
+        1,
+        1
+      ],
+      "activePlayers": [
+        15,
+        15
+      ],
+      "shotsOnTarget": [
+        2,
+        5
+      ]
+    },
+    {
+      "matchId": "fotmob:6106399",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106399",
+        "sha256": "fc14475222111512375d69ba9bc57a4a51862a06895e8afc79d3c44159a83abd",
+        "bytes": 274727,
+        "pageSha256": "17b22218ec9d1e80b7cb95b44b963304acb16fd316b0f8597b89ff08518cfe96"
+      },
+      "identityResultKickoffReconciled": true,
+      "fullTimeUtc": "2026-12-09T21:51:47+00:00",
+      "goals": [
+        0,
+        1
+      ],
+      "activePlayers": [
+        16,
+        15
+      ],
+      "shotsOnTarget": [
+        0,
+        5
+      ]
+    },
+    {
+      "matchId": "fotmob:5868088",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/5868088",
+        "sha256": "2272996088d42215a0b63460056c19fd3a84e92d73448a740382263210f702ea",
+        "bytes": 318309,
+        "pageSha256": "5a0a69b8d3c3605d71602b642fbc03408c046547cba7066a77bccdc462d2c354"
+      },
+      "identityResultKickoffReconciled": true,
+      "fullTimeUtc": "2026-12-09T20:35:31+00:00",
+      "goals": [
+        0,
+        5
+      ],
+      "activePlayers": [
+        17,
+        19
+      ],
+      "shotsOnTarget": [
+        6,
+        6
+      ]
+    }
+  ]
+}
