@@ -19,7 +19,7 @@ import tempfile
 from pathlib import Path
 
 from compute import load_batch_manifest
-from state_io import load_checkpoint, materialize_checkpoint, write_checkpoint
+from state_io import load_checkpoint, materialize_checkpoint, release_date, write_checkpoint
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +83,7 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Use the repository's verified prior-match comparison population for a small batch.",
     )
+    parser.add_argument("--publication-date", help="Explicit immutable release date for an intraday cutoff.")
     parser.add_argument("--snapshot-shard-size", type=int, default=1_000)
     parser.add_argument("--movement-shard-size", type=int, default=1_000)
     parser.add_argument(
@@ -191,7 +192,7 @@ def main() -> None:
             if supplied_inputs[label] != canonical.resolve():
                 raise RuntimeError(f"custom {label} is allowed only with --dry-run")
     batch = load_batch_manifest(batch_path, allow_intraday=args.allow_intraday)
-    publication = batch["asOf"][:10]
+    publication = release_date(batch["asOf"], args.publication_date)
 
     final_publication = REPO_ROOT / "football" / publication
     final_state = REPO_ROOT / "state" / publication
@@ -246,6 +247,7 @@ def main() -> None:
             "--band-policy", str(band_policy),
             "--output-dir", str(staged_publication),
             "--pointer-output", str(staged_pointer),
+            "--publication-date", publication,
             "--snapshot-shard-size", str(args.snapshot_shard_size),
             "--movement-shard-size", str(args.movement_shard_size),
         ])
@@ -256,6 +258,7 @@ def main() -> None:
             staged_state_pointer,
             args.snapshot_shard_size,
             args.movement_shard_size,
+            publication,
         )
         staged_forward, staged_movements = load_checkpoint(staged_state_pointer)
         if (staged_forward["as_of"] != batch["asOf"]

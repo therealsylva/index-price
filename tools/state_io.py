@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import re
+from datetime import date, timedelta
 from pathlib import Path
 
 
@@ -72,6 +73,15 @@ def safe_relative(root: Path, relative_path: str) -> Path:
     return candidate
 
 
+def release_date(as_of: str, publication: str | None = None) -> str:
+    cutoff_day = date.fromisoformat(as_of[:10])
+    if publication is None or publication == cutoff_day.isoformat():
+        return cutoff_day.isoformat()
+    if as_of[11:] != "00:00:00.000000Z" and publication == (cutoff_day + timedelta(days=1)).isoformat():
+        return publication
+    raise ValueError("publication date must be the cutoff day or the next UTC day for an intraday cutoff")
+
+
 def write_checkpoint(
     forward_index_path: Path,
     movement_events_path: Path,
@@ -79,6 +89,7 @@ def write_checkpoint(
     pointer_output: Path,
     index_shard_size: int = 1_000,
     movement_shard_size: int = 1_000,
+    publication_date: str | None = None,
 ) -> dict:
     forward = load_json(forward_index_path)
     movements = load_json(movement_events_path)
@@ -96,7 +107,7 @@ def write_checkpoint(
     output.mkdir(parents=True, exist_ok=True)
     metadata = {key: value for key, value in forward.items() if key != "rows"}
     as_of = metadata["as_of"]
-    publication = as_of[:10]
+    publication = release_date(as_of, publication_date)
     files = []
 
     sorted_rows = sorted(forward["rows"], key=lambda row: row["entity_id"])
@@ -160,7 +171,7 @@ def load_checkpoint(pointer_path: Path) -> tuple[dict, list[dict]]:
     if (not isinstance(publication, str)
             or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", publication)
             or not isinstance(pointer["asOf"], str)
-            or pointer["asOf"][:10] != publication
+            or release_date(pointer["asOf"], publication) != publication
             or pointer["manifest"] != f"state/{publication}/manifest.json"):
         raise ValueError("invalid calculator state pointer target")
     manifest_path = safe_relative(root, pointer["manifest"])

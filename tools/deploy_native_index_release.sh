@@ -22,13 +22,13 @@ systemctl stop blackbook-maker.service
 "$node" tools/apply_native_index_release.mjs "$source_root" "$backend"
 systemctl restart blackbook-api.service
 verified=0
-for attempt in {1..12}; do
+for attempt in {1..48}; do
   if "$node" --input-type=module - <<'JS'
 const response=await fetch('http://127.0.0.1:3000/v1/indices/catalog?limit=500',{signal:AbortSignal.timeout(15000)});
 if(!response.ok)throw Error('index_catalog_HTTP_'+response.status);
 const catalog=await response.json();
-if(catalog.asOf!=='2026-12-09T00:00:00.000000Z')throw Error('index_catalog_release_not_refreshed');
-console.log('API serves the verified December 9 index release.');
+if(catalog.asOf!=='2026-12-09T22:04:00.000000Z')throw Error('index_catalog_release_not_refreshed');
+console.log('API serves the verified December 9 post-match index release.');
 JS
   then verified=1; break; fi
   sleep 2
