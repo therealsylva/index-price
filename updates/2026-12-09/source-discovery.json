@@ -1,0 +1,239 @@
+{
+  "schema": "blackbook.index.source-discovery.v1",
+  "sources": [
+    {
+      "url": "https://www.fotmob.com/en/leagues/42/matches/champions-league",
+      "sha256": "8901e442d800500d69b35c7367438d14c5d9eb326da5c180604b8ff907efab4a"
+    },
+    {
+      "url": "https://www.uefa.com/uefachampionsleague/news/02ac-2242b030ab60-4f125932b336-1000--champions-league-round-up-slavia-praha-stun-bayern-munchen-/",
+      "role": "independent final scores"
+    }
+  ],
+  "eligibleMatches": [
+    {
+      "round": "6",
+      "roundName": 6,
+      "pageUrl": "/matches/aek-athens-vs-galatasaray/2g2t3p#6106403",
+      "id": "6106403",
+      "home": {
+        "name": "AEK Athens",
+        "shortName": "AEK Athens",
+        "id": "8563"
+      },
+      "away": {
+        "name": "Galatasaray",
+        "shortName": "Galatasaray",
+        "id": "8637"
+      },
+      "status": {
+        "utcTime": "2026-12-08T20:00:00Z",
+        "timezone": "UTC",
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "3 - 3",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      },
+      "eliminatedTeamId": null
+    },
+    {
+      "round": "6",
+      "roundName": 6,
+      "pageUrl": "/matches/paris-saint-germain-vs-aston-villa/3c9nwd#6106282",
+      "id": "6106282",
+      "home": {
+        "name": "Aston Villa",
+        "shortName": "Aston Villa",
+        "id": "10252"
+      },
+      "away": {
+        "name": "Paris Saint-Germain",
+        "shortName": "PSG",
+        "id": "9847"
+      },
+      "status": {
+        "utcTime": "2026-12-08T20:00:00Z",
+        "timezone": "UTC",
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "1 - 1",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      },
+      "eliminatedTeamId": null
+    },
+    {
+      "round": "6",
+      "roundName": 6,
+      "pageUrl": "/matches/manchester-city-vs-barcelona/2eydul#6106262",
+      "id": "6106262",
+      "home": {
+        "name": "Barcelona",
+        "shortName": "Barcelona",
+        "id": "8634"
+      },
+      "away": {
+        "name": "Manchester City",
+        "shortName": "Man City",
+        "id": "8456"
+      },
+      "status": {
+        "utcTime": "2026-12-08T20:00:00Z",
+        "timezone": "UTC",
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "2 - 1",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      },
+      "eliminatedTeamId": null
+    },
+    {
+      "round": "6",
+      "roundName": 6,
+      "pageUrl": "/matches/slavia-prague-vs-bayern-munchen/2kbsdy#6106241",
+      "id": "6106241",
+      "home": {
+        "name": "Bayern München",
+        "shortName": "Bayern München",
+        "id": "9823"
+      },
+      "away": {
+        "name": "Slavia Prague",
+        "shortName": "Slavia Prague",
+        "id": "7787"
+      },
+      "status": {
+        "utcTime": "2026-12-08T20:00:00Z",
+        "timezone": "UTC",
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "3 - 5",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      },
+      "eliminatedTeamId": null
+    },
+    {
+      "round": "6",
+      "roundName": 6,
+      "pageUrl": "/matches/manchester-united-vs-rb-leipzig/86k1lsb#6106292",
+      "id": "6106292",
+      "home": {
+        "name": "Manchester United",
+        "shortName": "Man United",
+        "id": "10260"
+      },
+      "away": {
+        "name": "RB Leipzig",
+        "shortName": "RB Leipzig",
+        "id": "178475"
+      },
+      "status": {
+        "utcTime": "2026-12-08T20:00:00Z",
+        "timezone": "UTC",
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "1 - 1",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      },
+      "eliminatedTeamId": null
+    },
+    {
+      "round": "6",
+      "roundName": 6,
+      "pageUrl": "/matches/roma-vs-sporting-cp/2tdzqd#6106275",
+      "id": "6106275",
+      "home": {
+        "name": "Roma",
+        "shortName": "Roma",
+        "id": "8686"
+      },
+      "away": {
+        "name": "Sporting CP",
+        "shortName": "Sporting CP",
+        "id": "9768"
+      },
+      "status": {
+        "utcTime": "2026-12-08T20:00:00Z",
+        "timezone": "UTC",
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "0 - 0",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      },
+      "eliminatedTeamId": null
+    },
+    {
+      "round": "6",
+      "roundName": 6,
+      "pageUrl": "/matches/club-brugge-vs-napoli/2qsupc#6106319",
+      "id": "6106319",
+      "home": {
+        "name": "Napoli",
+        "shortName": "Napoli",
+        "id": "9875"
+      },
+      "away": {
+        "name": "Club Brugge",
+        "shortName": "Club Brugge",
+        "id": "8342"
+      },
+      "status": {
+        "utcTime": "2026-12-08T20:00:00Z",
+        "timezone": "UTC",
+        "finished": true,
+        "started": true,
+        "cancelled": false,
+        "awarded": false,
+        "scoreStr": "2 - 1",
+        "reason": {
+          "short": "FT",
+          "shortKey": "fulltime_short",
+          "long": "Full-Time",
+          "longKey": "finished"
+        }
+      },
+      "eliminatedTeamId": null
+    }
+  ]
+}
