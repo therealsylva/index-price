@@ -6,15 +6,10 @@ This repository owns the repeatable path from a declared batch of completed
 sporting data to the next canonical price publication. A routine update should
 require new data plus a batch manifest—not a new date-specific program.
 
-The current publication is **8 December 2026, 20:00 UTC**. It advances the
-November 26 checkpoint with 146 completed matches, including the two early
-Champions League fixtures on December 8. It adds 4,303 movements for 24,718
-cumulative movements and 12,418 price rows. It recalculates 154 clubs and
-2,330 players and holds 544 unresolved player appearances.
-
-The seven Champions League matches kicking off at the cutoff belong to the
-next update. The source audit reconciles league schedules, independent daily
-results, match details, goal timelines, lineups, and player statistics.
+The current publication is **9 December 2026, 00:00 UTC**. The update
+adds the seven late December 8 Champions League matches and brings coverage
+to all nine fixtures played that day. It adds 207 movements for 24,925
+cumulative movements and 12,418 price rows.
 
 The calculator covers the five top domestic leagues and all stages of the
 Champions League, Europa League and Conference League, including qualification.
@@ -44,6 +39,10 @@ python3 tools/update.py \
   --batch /tmp/update-batch.json \
   --dry-run
 ```
+
+For a small batch, add `--use-prior-baselines` to use the verified comparison
+population in `manual-baselines.json`. Add `--allow-intraday` if the prior
+checkpoint or new cutoff is outside 00:00 UTC.
 
 Remove `--dry-run` only after reviewing the candidate summary. The command:
 

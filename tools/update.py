@@ -78,6 +78,11 @@ def parse_args() -> argparse.Namespace:
         default=REPO_ROOT / "config/publication-v3.json",
     )
     parser.add_argument("--allow-intraday", action="store_true", help="Allow a non-midnight UTC cutoff while preserving immutable publication dates.")
+    parser.add_argument(
+        "--use-prior-baselines",
+        action="store_true",
+        help="Use the repository's verified prior-match comparison population for a small batch.",
+    )
     parser.add_argument("--snapshot-shard-size", type=int, default=1_000)
     parser.add_argument("--movement-shard-size", type=int, default=1_000)
     parser.add_argument(
@@ -228,6 +233,8 @@ def main() -> None:
             "--batch-manifest", str(batch_path),
             "--parameters", str(parameters),
             *(["--allow-intraday"] if args.allow_intraday else []),
+            *(["--manual-baselines", str(REPO_ROOT / "manual-baselines.json")]
+              if args.use_prior_baselines else []),
         ])
         run([
             sys.executable,
