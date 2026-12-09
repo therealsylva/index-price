@@ -66,14 +66,23 @@ def validate_batch(batch: dict, pointer: dict, *, now: datetime | None = None) -
     return day
 
 
-def updater_flags(cwd: Path, batch: dict) -> tuple[str, ...]:
-    """Use the checked-out updater's intraday mode only when required."""
-    if all(timestamp(batch[key]).time() == datetime.min.time() for key in ("from", "asOf")):
-        return ()
-    help_text = run(cwd, sys.executable, "tools/update.py", "--help")
-    if not re.search(r"(?<![\w-])--allow-intraday(?![\w-])", help_text):
-        raise ValueError("canonical updater does not support an intraday checkpoint")
-    return ("--allow-intraday",)
+def updater_flags(cwd: Path, batch: dict, baseline_mode: str) -> tuple[str, ...]:
+    """Require the canonical updater to support every explicitly selected mode."""
+    flags = []
+    if any(timestamp(batch[key]).time() != datetime.min.time() for key in ("from", "asOf")):
+        flags.append("--allow-intraday")
+    if baseline_mode == "prior-matches":
+        flags.append("--use-prior-baselines")
+    elif baseline_mode != "standard":
+        raise ValueError("unknown baseline mode")
+    if flags:
+        help_text = run(cwd, sys.executable, "tools/update.py", "--help")
+        for flag in flags:
+            if not re.search(rf"(?<![\w-]){re.escape(flag)}(?![\w-])", help_text):
+                option = {"--allow-intraday": "an intraday checkpoint",
+                          "--use-prior-baselines": "verified prior-match baselines"}[flag]
+                raise ValueError(f"canonical updater does not support {option}")
+    return tuple(flags)
 
 
 def verify_completed_inputs(directory: Path, batch: dict) -> None:
@@ -103,6 +112,8 @@ def main() -> None:
     args = argparse.ArgumentParser(description=__doc__)
     for flag in ("batch", "matches", "archive-root"):
         args.add_argument("--" + flag, type=Path, required=True)
+    args.add_argument("--baseline-mode", choices=("standard", "prior-matches"), required=True,
+                      help="explicitly select the approved comparison population for this batch")
     args.add_argument("--open-pr", action="store_true", help="open a draft PR, never merge")
     opts = args.parse_args()
     batch_path, matches, archive = (p.resolve(strict=True) for p in
@@ -132,7 +143,8 @@ def main() -> None:
             verify_completed_inputs(matches, batch)
             update = (sys.executable, "tools/update.py", "--batch", str(batch_path),
                       "--matches", str(matches), "--archive-root", str(archive),
-                      *updater_flags(checkout, batch))
+                      *updater_flags(checkout, batch, opts.baseline_mode))
+            print(f"Comparison baseline mode: {opts.baseline_mode}", flush=True)
             execute(checkout, *update, "--dry-run")
             if not opts.open_pr:
                 print("Dry run passed. No branch, PR or deployment was created.")
@@ -157,6 +169,7 @@ def main() -> None:
                     "--head", REVIEW_BRANCH, "--draft", "--title", title, "--body",
                     f"**PR only.** No merge or production publish. "
                     f"Verified {len(batch['expectedMatchIds'])} declared completed matches. "
+                    f"Comparison baseline mode: `{opts.baseline_mode}`. "
                     f"Review the audit under `updates/{day}/`.")
         finally:
             execute(ROOT, "git", "worktree", "remove", "--force", str(checkout))
