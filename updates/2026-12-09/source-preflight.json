@@ -1,0 +1,171 @@
+{
+  "schema": "blackbook.index.source-preflight.v1",
+  "leagueDailyReconciliation": "PASS",
+  "sourceDetailFormat": "FotMob embedded match data",
+  "extendedContentReconciliation": "PASS",
+  "extendedContentChecks": [
+    "goal timeline",
+    "confirmed starting lineups",
+    "player statistics",
+    "full-time score against UEFA",
+    "unique player IDs",
+    "at least eleven active players per side",
+    "shots on target"
+  ],
+  "matches": [
+    {
+      "matchId": "fotmob:6106403",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106403",
+        "sha256": "86cff71b469476e11b9a0f02c6b68cfccd351e8cfabf8254b3a4b65cba95fe8c",
+        "bytes": 324932,
+        "pageSha256": "8fc42057aa55b2bf5e709605ccbd0903ef4500ee5866f87ad8aaff29b8dd6064"
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        3
+      ],
+      "activePlayers": [
+        15,
+        16
+      ],
+      "shotsOnTarget": [
+        5.0,
+        6.0
+      ]
+    },
+    {
+      "matchId": "fotmob:6106282",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106282",
+        "sha256": "ac6a13d681f6c4d9b31309e9ba988d2102588d7fe93ab17d1c1d717f1f6635b0",
+        "bytes": 315872,
+        "pageSha256": "571e35b951caac708d4c8b67840290f055976e76c6c1dc704a8344b1da380e37"
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        1
+      ],
+      "activePlayers": [
+        15,
+        15
+      ],
+      "shotsOnTarget": [
+        7.0,
+        1.0
+      ]
+    },
+    {
+      "matchId": "fotmob:6106262",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106262",
+        "sha256": "b5503cda33ee7762658524d10b16984777274592a68f404584cca58d6bdf29ae",
+        "bytes": 288552,
+        "pageSha256": "93b1df10d4b7d501584041bf6248a199b74767aca72f0cc18f8596e3b44b72f6"
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        15,
+        15
+      ],
+      "shotsOnTarget": [
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "matchId": "fotmob:6106241",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106241",
+        "sha256": "ea56a8de267d609de6160719ee9008396f547df213efad53088148abfc913c1d",
+        "bytes": 319159,
+        "pageSha256": "c70bd7b4e9fd1304849d12130d93db4f5ce8ccdf51c82593ba839eaa9cc4ea5f"
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        3,
+        5
+      ],
+      "activePlayers": [
+        14,
+        16
+      ],
+      "shotsOnTarget": [
+        9.0,
+        5.0
+      ]
+    },
+    {
+      "matchId": "fotmob:6106292",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106292",
+        "sha256": "ce7ab740c1335c60eff7de2acb3ac68ba89c46baf768ba88952e2faa831abb04",
+        "bytes": 324368,
+        "pageSha256": "3e6df763f74e81a5623c9043b3ef14360cbc099cb2f6a455eca9fcf326f3393e"
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        1,
+        1
+      ],
+      "activePlayers": [
+        16,
+        15
+      ],
+      "shotsOnTarget": [
+        5.0,
+        7.0
+      ]
+    },
+    {
+      "matchId": "fotmob:6106275",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106275",
+        "sha256": "690f1fe202a4e5fbddb58c2e3a7dca4a87e2990f10dcfb57ebe6f1eab70baffd",
+        "bytes": 293809,
+        "pageSha256": "28c8f27667ebaf035f61752fa62d4afdc02289c1d9a7bb11381d6ea7f230f8cc"
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        0,
+        0
+      ],
+      "activePlayers": [
+        16,
+        15
+      ],
+      "shotsOnTarget": [
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "matchId": "fotmob:6106319",
+      "source": {
+        "url": "https://www.fotmob.com/en/match/6106319",
+        "sha256": "87a7e24fddbadcf9f33a0f2d793955b0fbf32d5f923245dff0a0038649016388",
+        "bytes": 329420,
+        "pageSha256": "182fb3603a6d081669726ca696bb9d8404fb2fe7ffdbc3ccac376d0d65f946d2"
+      },
+      "identityResultKickoffReconciled": true,
+      "goals": [
+        2,
+        1
+      ],
+      "activePlayers": [
+        16,
+        15
+      ],
+      "shotsOnTarget": [
+        7.0,
+        7.0
+      ]
+    }
+  ]
+}

@@ -17,6 +17,8 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from state_io import release_date
+
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PPM = 1_000_000
@@ -47,6 +49,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--pointer-output", type=Path, required=True)
+    parser.add_argument("--publication-date")
     parser.add_argument("--snapshot-shard-size", type=int, default=1_000)
     parser.add_argument("--movement-shard-size", type=int, default=1_000)
     return parser.parse_args()
@@ -320,7 +323,7 @@ def publish(args: argparse.Namespace) -> dict:
     if as_of_dt <= previous_as_of:
         raise ValueError("forward as-of must be later than the current publication")
     as_of = canonical_utc(as_of_dt)
-    publication = as_of[:10]
+    publication = release_date(as_of, getattr(args, "publication_date", None))
     horizon_end = canonical_utc(as_of_dt + timedelta(hours=policy["horizonHours"]))
 
     previous_by_id = {row["entityId"]: row for row in previous_snapshots}

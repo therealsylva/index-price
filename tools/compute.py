@@ -73,6 +73,10 @@ OPTA_COMPETITIONS = {
     "football:uefa:conference-league": "Conference_League",
 }
 
+# Verified against the launch instrument catalog and the current provider profile.
+FOTMOB_PLAYER_IDS = {"675088": "dqfk7czrayirrvonirtk2mk15"}  # Rodrigo Hernández Cascante
+
+
 # FotMob's short names versus the Opta public feed's registered names.
 CLUB_ALIASES = {
     "agf": "aarhus gymnastikforening",
@@ -272,6 +276,7 @@ def parse_args():
         default=REPO_ROOT / "config/native-policy-v2.json",
         help="RC3.1.1 parameter package whose hash is bound into the receipt.",
     )
+    parser.add_argument("--allow-intraday", action="store_true", help="Allow a non-midnight UTC cut for a batch publication.")
     parser.add_argument("--manual-match", action="store_true", help="Admin-verified intraday intake; deduplicate by match identity, with per-entity chronology fences.")
     parser.add_argument("--basis", type=Path, help="Verified compact projection of the sealed calibration archive.")
     parser.add_argument("--manual-baselines", type=Path, help="Frozen comparison statistics from earlier verified matches.")
@@ -546,6 +551,13 @@ def map_players_for_team(fplayers, candidates, player_info, meta):
     pairs = []
     ambiguous = set()
     for fp in fplayers:
+        fid = str(fp.get("id"))
+        verified = FOTMOB_PLAYER_IDS.get(fid)
+        if verified in player_info:
+            row = next((candidate for candidate in candidates
+                        if candidate.get("player_id") == verified), player_info[verified])
+            pairs.append((200, fid, verified, row))
+            continue
         player_pairs = []
         fstats = flatten_stats(fp)
         minutes = int(round(sval(fstats, "minutes_played", 0)))
@@ -930,7 +942,7 @@ def main():
 
     args = parse_args()
     batch_manifest_path = args.batch_manifest.resolve()
-    batch_manifest = load_batch_manifest(batch_manifest_path, allow_intraday=args.manual_match)
+    batch_manifest = load_batch_manifest(batch_manifest_path, allow_intraday=args.manual_match or args.allow_intraday)
     basis = load_json(args.basis.resolve()) if args.basis else None
     if basis is not None and basis.get("schema") != "blackbook.index.live-calibration-basis.v1":
         raise ValueError("unsupported live calibration basis")
@@ -1085,8 +1097,11 @@ def main():
             existing = {r["player_id"] for r in candidates}
             for fp in fps:
                 ids = full_index.get(norm(fp.get("name")), [])
-                strict_id = ids[0] if len(ids) == 1 else strict_global_player(
-                    fp.get("name", ""), player_info, surname_index, current_by_id)
+                verified = FOTMOB_PLAYER_IDS.get(str(fp.get("id")))
+                strict_id = verified if verified in player_info else (
+                    ids[0] if len(ids) == 1 else strict_global_player(
+                        fp.get("name", ""), player_info, surname_index, current_by_id)
+                )
                 if strict_id and strict_id not in existing:
                     info = player_info[strict_id]
                     candidates.append({"player_id": strict_id, "player_name": info["player_name"],
@@ -1439,7 +1454,7 @@ The update carries the saved reference, density, reliability, slow component sta
             "Extended progression/delivery baselines use the verified prior-match population." if verified is not None else "Extended progression/delivery baselines use the current-batch window fallback.",
             "Progressive pass uses line-breaking plus final-third passes as the available provider proxy.",
             "The separate unpublished result-rating state is initialized from relative saved club prices at the batch cut.",
-            "Player identity uses the sealed catalog plus latest verified lineup assignment.",
+            "Player identity uses the sealed catalog, verified provider IDs and latest verified lineup assignment.",
             "Unresolved player identities are held and never merged by guess.",
         ],
     }

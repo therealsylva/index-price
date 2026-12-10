@@ -6,17 +6,11 @@ This repository owns the repeatable path from a declared batch of completed
 sporting data to the next canonical price publication. A routine update should
 require new data plus a batch manifest—not a new date-specific program.
 
-The current publication is **26 November 2026, 00:00 UTC**. It advances the
-November 23 checkpoint using 21 completed matches played November 23–25:
-three domestic league matches and 18 Champions League matches. The batch
-produces 628 new movements, 20,415 cumulative movements and 12,407 price rows.
-It recalculates 42 clubs and 586 players and holds 63 unresolved player
-appearances for identity verification.
-
-The source audit checks daily listings against league fixtures and detailed
-match identities, results, goal timelines, lineups and player statistics.
-The November 26 Europa League and Conference League fixtures fall after
-this cutoff.
+The current publication is **9 December 2026, 22:04 UTC**, stored as release
+**2026-12-10** to keep the earlier December 9 checkpoint immutable. It covers
+all nine December 9 Champions League matches and the completed Rayo Vallecano
+vs Athletic Club LaLiga fixture. The release adds 312 movements for 25,237
+cumulative movements and 12,419 price rows.
 
 The calculator covers the five top domestic leagues and all stages of the
 Champions League, Europa League and Conference League, including qualification.
@@ -46,6 +40,13 @@ python3 tools/update.py \
   --batch /tmp/update-batch.json \
   --dry-run
 ```
+
+For a small batch, add `--use-prior-baselines` to use the verified comparison
+population in `manual-baselines.json`. Add `--allow-intraday` if the prior
+checkpoint or new cutoff is outside 00:00 UTC. If the cutoff date already has
+an immutable release, an intraday batch can use the next date as an explicit
+release label with `--publication-date YYYY-MM-DD`. The manifest and runtime
+retain the actual cutoff.
 
 Remove `--dry-run` only after reviewing the candidate summary. The command:
 

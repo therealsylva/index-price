@@ -18,6 +18,8 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from state_io import release_date
+
 REPO = "therealsylva/index-price"
 REPO_URL = "https://github.com/" + REPO + ".git"
 REVIEW_BRANCH = "automation/index-price-review"
@@ -47,7 +49,8 @@ def candidate_paths(paths: list[str], day: str) -> None:
             raise ValueError("unexpected changed path: " + name)
 
 
-def validate_batch(batch: dict, pointer: dict, *, now: datetime | None = None) -> str:
+def validate_batch(batch: dict, pointer: dict, *, publication_date: str | None = None,
+                   now: datetime | None = None) -> str:
     if batch.get("schema") != "blackbook.index.update-batch.v1" or batch.get("provider") != "fotmob":
         raise ValueError("expected the existing v1 FotMob-compatible batch format")
     start, end = timestamp(batch["from"]), timestamp(batch["asOf"])
@@ -55,8 +58,8 @@ def validate_batch(batch: dict, pointer: dict, *, now: datetime | None = None) -
         raise ValueError("stale batch: reconcile it from the current main checkpoint")
     if not start < end <= (now if now is not None else datetime.now(timezone.utc)):
         raise ValueError("batch cutoff must advance the checkpoint and not be in the future")
-    day = end.date().isoformat()
-    if day == pointer["publication"]:
+    day = release_date(end.isoformat(timespec="microseconds").replace("+00:00", "Z"), publication_date)
+    if day <= pointer["publication"]:
         raise ValueError("the repo currently permits one immutable publication per UTC date")
     ids = batch["expectedMatchIds"]
     if (not isinstance(ids, list) or not ids
@@ -66,7 +69,8 @@ def validate_batch(batch: dict, pointer: dict, *, now: datetime | None = None) -
     return day
 
 
-def updater_flags(cwd: Path, batch: dict, baseline_mode: str) -> tuple[str, ...]:
+def updater_flags(cwd: Path, batch: dict, baseline_mode: str,
+                  publication_date: str | None = None) -> tuple[str, ...]:
     """Require the canonical updater to support every explicitly selected mode."""
     flags = []
     if any(timestamp(batch[key]).time() != datetime.min.time() for key in ("from", "asOf")):
@@ -75,13 +79,18 @@ def updater_flags(cwd: Path, batch: dict, baseline_mode: str) -> tuple[str, ...]
         flags.append("--use-prior-baselines")
     elif baseline_mode != "standard":
         raise ValueError("unknown baseline mode")
+    if publication_date is not None:
+        flags.append("--publication-date")
     if flags:
         help_text = run(cwd, sys.executable, "tools/update.py", "--help")
         for flag in flags:
             if not re.search(rf"(?<![\w-]){re.escape(flag)}(?![\w-])", help_text):
                 option = {"--allow-intraday": "an intraday checkpoint",
-                          "--use-prior-baselines": "verified prior-match baselines"}[flag]
+                          "--use-prior-baselines": "verified prior-match baselines",
+                          "--publication-date": "an explicit publication date"}[flag]
                 raise ValueError(f"canonical updater does not support {option}")
+    if publication_date is not None:
+        flags.append(publication_date)
     return tuple(flags)
 
 
@@ -114,6 +123,7 @@ def main() -> None:
         args.add_argument("--" + flag, type=Path, required=True)
     args.add_argument("--baseline-mode", choices=("standard", "prior-matches"), required=True,
                       help="explicitly select the approved comparison population for this batch")
+    args.add_argument("--publication-date", help="explicit immutable label; next UTC day only for an intraday cutoff")
     args.add_argument("--open-pr", action="store_true", help="open a draft PR, never merge")
     opts = args.parse_args()
     batch_path, matches, archive = (p.resolve(strict=True) for p in
@@ -139,17 +149,26 @@ def main() -> None:
         execute(ROOT, "git", "worktree", "add", "--detach", str(checkout), base)
         try:
             pointer = json.loads((checkout / "football/current.json").read_text(encoding="utf-8"))
-            day = validate_batch(batch, pointer)
+            day = validate_batch(batch, pointer, publication_date=opts.publication_date)
+            for directory in ("football", "state", "updates"):
+                if (checkout / directory / day).exists():
+                    raise ValueError(f"immutable release already exists: {directory}/{day}")
             verify_completed_inputs(matches, batch)
             update = (sys.executable, "tools/update.py", "--batch", str(batch_path),
                       "--matches", str(matches), "--archive-root", str(archive),
-                      *updater_flags(checkout, batch, opts.baseline_mode))
-            print(f"Comparison baseline mode: {opts.baseline_mode}", flush=True)
+                      *updater_flags(checkout, batch, opts.baseline_mode,
+                                     day if opts.publication_date is not None else None))
+            print(f"Publication date: {day}; effective cutoff: {batch['asOf']}; "
+                  f"comparison baseline mode: {opts.baseline_mode}", flush=True)
             execute(checkout, *update, "--dry-run")
             if not opts.open_pr:
                 print("Dry run passed. No branch, PR or deployment was created.")
                 return
             execute(checkout, *update)
+            for directory in ("football", "state"):
+                result = json.loads((checkout / directory / "current.json").read_text(encoding="utf-8"))
+                if result["publication"] != day or timestamp(result["asOf"]) != timestamp(batch["asOf"]):
+                    raise ValueError(f"{directory} pointer does not match the verified label and cutoff")
             execute(checkout, "git", "add", "--", "football/current.json", "state/current.json",
                     "football/" + day, "state/" + day, "updates/" + day)
             candidate_paths(run(checkout, "git", "diff", "--cached", "--name-only").splitlines(), day)
@@ -161,7 +180,7 @@ def main() -> None:
             main = run(checkout, "git", "ls-remote", REPO_URL, "refs/heads/main").split()
             if not main or main[0] != base:
                 raise ValueError("main advanced during verification; re-reconcile the batch")
-            title = f"Review football index update through {batch['asOf']}"
+            title = f"Review football index {day} through {batch['asOf']}"
             execute(checkout, "git", "commit", "-m", title)
             # Empty expected SHA is a create-only lease: never overwrite a review branch.
             execute(checkout, "git", "push", f"--force-with-lease={ref}:", REPO_URL, f"HEAD:{ref}")

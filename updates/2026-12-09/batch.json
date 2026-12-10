@@ -1,0 +1,15 @@
+{
+  "schema": "blackbook.index.update-batch.v1",
+  "from": "2026-12-08T20:00:00.000000Z",
+  "asOf": "2026-12-09T00:00:00.000000Z",
+  "provider": "fotmob",
+  "expectedMatchIds": [
+    "fotmob:6106241",
+    "fotmob:6106262",
+    "fotmob:6106275",
+    "fotmob:6106282",
+    "fotmob:6106292",
+    "fotmob:6106319",
+    "fotmob:6106403"
+  ]
+}

@@ -81,6 +81,9 @@ class ReviewWorkerTest(unittest.TestCase):
             general["finished"] = True
             path.write_text(json.dumps({"general": general}))
             verify_completed_inputs(root, self.batch)
+            (root / "copy.json").write_text(path.read_text())
+            with self.assertRaisesRegex(ValueError, "duplicate payload"):
+                verify_completed_inputs(root, self.batch)
 
     def test_prior_baseline_selected_for_intraday_successor(self):
         self.batch.update({"from": "2026-12-08T20:00:00Z", "asOf": "2026-12-09T00:00:00Z"})
@@ -97,3 +100,35 @@ class ReviewWorkerTest(unittest.TestCase):
         with patch("review_worker.run", return_value="  --use-prior-baselines"):
             self.assertEqual(updater_flags(Path("."), self.batch, "prior-matches"),
                              ("--use-prior-baselines",))
+
+
+    def test_accepted_december_release_shape_requires_explicit_next_label(self):
+        self.pointer = {"asOf": "2026-12-09T00:00:00.000000Z", "publication": "2026-12-09"}
+        self.batch.update({"from": "2026-12-09T00:00:00Z", "asOf": "2026-12-09T22:04:00Z"})
+        now = datetime(2026, 12, 9, 22, 5, tzinfo=timezone.utc)
+        with self.assertRaisesRegex(ValueError, "immutable"):
+            validate_batch(self.batch, self.pointer, now=now)
+        self.assertEqual(validate_batch(self.batch, self.pointer, publication_date="2026-12-10",
+                                        now=now), "2026-12-10")
+        help_text = "--allow-intraday --use-prior-baselines --publication-date PUBLICATION_DATE"
+        with patch("review_worker.run", return_value=help_text):
+            self.assertEqual(updater_flags(Path("."), self.batch, "prior-matches", "2026-12-10"),
+                             ("--allow-intraday", "--use-prior-baselines",
+                              "--publication-date", "2026-12-10"))
+        with patch("review_worker.run", return_value=help_text.split(" --publication-date")[0]):
+            with self.assertRaisesRegex(ValueError, "explicit publication date"):
+                updater_flags(Path("."), self.batch, "prior-matches", "2026-12-10")
+
+    def test_successor_of_december_intraday_publication_and_no_replay(self):
+        self.pointer = {"asOf": "2026-12-09T22:04:00.000000Z", "publication": "2026-12-10"}
+        self.batch.update({"from": "2026-12-09T00:00:00Z", "asOf": "2026-12-09T22:04:00Z"})
+        now = datetime(2026, 12, 11, 0, 1, tzinfo=timezone.utc)
+        with self.assertRaisesRegex(ValueError, "stale"):
+            validate_batch(self.batch, self.pointer, publication_date="2026-12-10", now=now)
+        self.batch.update({"from": self.pointer["asOf"], "asOf": "2026-12-10T17:00:00Z"})
+        with self.assertRaisesRegex(ValueError, "immutable"):
+            validate_batch(self.batch, self.pointer, now=now)
+        self.batch["asOf"] = "2026-12-11T00:00:00Z"
+        self.assertEqual(validate_batch(self.batch, self.pointer, now=now), "2026-12-11")
+        with self.assertRaisesRegex(ValueError, "publication date"):
+            validate_batch(self.batch, self.pointer, publication_date="2026-12-12", now=now)
