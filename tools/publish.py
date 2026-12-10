@@ -17,7 +17,10 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from state_io import release_date
+if __package__:
+    from .state_io import release_date
+else:
+    from state_io import release_date
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]

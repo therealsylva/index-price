@@ -9,6 +9,7 @@ pointer. Raw provider payloads remain outside the repository.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import os
 import shlex
@@ -18,8 +19,12 @@ import sys
 import tempfile
 from pathlib import Path
 
-from compute import load_batch_manifest
-from state_io import load_checkpoint, materialize_checkpoint, release_date, write_checkpoint
+if __package__:
+    from .compute import load_batch_manifest
+    from .state_io import load_checkpoint, materialize_checkpoint, release_date, write_checkpoint
+else:
+    from compute import load_batch_manifest
+    from state_io import load_checkpoint, materialize_checkpoint, release_date, write_checkpoint
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -170,8 +175,7 @@ def commit_update(
             raise
 
 
-def main() -> None:
-    args = parse_args()
+def update(args: argparse.Namespace) -> None:
     matches = require_directory(args.matches, "match input")
     archive_root = require_directory(args.archive_root, "archive root")
     batch_path = require_file(args.batch, "batch manifest")
@@ -295,6 +299,18 @@ def main() -> None:
             "publication": publication,
             "asOf": pointer["asOf"],
         }, indent=2))
+
+
+def main() -> None:
+    args = parse_args()
+    # Lock the checkout directory so an updater validates its batch against the
+    # current pointers after the previous updater finishes, even for a new date.
+    directory = os.open(REPO_ROOT, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(directory, fcntl.LOCK_SH if args.dry_run else fcntl.LOCK_EX)
+        update(args)
+    finally:
+        os.close(directory)
 
 
 if __name__ == "__main__":
