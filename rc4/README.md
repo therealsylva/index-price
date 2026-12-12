@@ -1,6 +1,6 @@
-# RC4 football replay · research candidate 3
+# RC4 football replay · research candidate 4
 
-**Research only.** The third run tests equal club weights with the existing response curve. It has no independent holdout. Production references and publication pointers stay on RC3.
+**Research only.** The fourth run keeps clubs at 50/50 and players at 85/15. It was calibrated on the historical replay using indicative tiers and named examples. It has no independent holdout. Production references and publication pointers stay on RC3.
 
 From the repository root with Python 3.12, use a fresh output directory outside the repository.
 
@@ -25,9 +25,9 @@ The calculator uses NumPy cohort statistics and SciPy distributions and optimiza
 
 Per-metric personalization starts after 90 equivalent appearances and rises to 70% at 120. Long evidence has a 720/900 day player/club half-life. Recent evidence uses a provisional 45-day half-life, with up to 25% influence on personal form. Confirmed zero minutes reduce recent evidence by 5%. Goal-related expectations use opponent attack or defence. The goal difference model uses Skellam probabilities with a Dixon–Coles low-score correction fitted every 30 days from prior forecasts. Other contextual coefficients are heuristic. This is a moment-based candidate, not a fully fitted regression suite.
 
-## Candidate 3 scoring
+## Candidate 4 scoring
 
-The statistical score blends 65% cohort and 35% contextual standardized deviations. For players, combine 85% of the performance score with 15% of realized minus expected team utility. Apply the odd curve 0.32q + 0.68q³, prorated for minutes up to 90.
+The statistical score blends 65% cohort and 35% contextual standardized deviations. For players, combine 85% of the performance score with 15% of realized minus expected team utility. Apply 0.35q + 0.70q³ clipped to ±1, prorated for minutes up to 90. Strikers retain a 60% finishing budget. Within that budget, goals take 85%, other shots on target 8%, big chances missed 5% and offsides 2%. The last two enter negatively. All other roles retain their prior weights.
 
 For clubs let E be pre-match expected utility P(win) + P(draw)/3. It is not a win probability. Use the following result scores.
 
@@ -39,11 +39,32 @@ Add 6/65 per extra goal of margin up to a three-goal margin to the signed result
 
 In fixtures.csv the home and away result_score and stat_score columns contain the bounded inputs. The corresponding combined column is their mean, before price dampening and movement limits.
 
-The valuation step dampens repeated moves away from the initial 1,000. This uses the prior sporting reference only after forecasting. For positive scores divide by 1 + k × max(0, log(reference / 1000) − threshold). Clubs use k = 0.90 and threshold 0.35. Players use k = 1.70 and threshold 1.10. For negative scores divide by 1 + k × max(0, log(1000 / reference)), with k = 3 for clubs and 1 for players. There is no change on idle days. This reduces upside sensitivity for high references and downside sensitivity below genesis.
+The valuation step dampens repeated moves away from the initial 1,000. This uses the prior sporting reference only after forecasting. Let d = ln(reference / 1000) and q be the bounded score after exposure weighting. Divide positive scores by 1 + (1 − q²) × D, using these curves.
+
+- Clubs use D = 0.90 × max(0, d − 0.35) + 2.75 × clip(d − 1.25, 0, 0.465).
+- Players use D = 90 × max(0, d − 1.50)². This begins near 4,482. It strongly attenuates ordinary positive scores above that level. At 6,000 a small positive score retains roughly 12% of its original sensitivity. A score of +1 keeps the full cap.
+
+For negative scores divide by 1 + k × max(0, log(1000 / reference)), with k = 3 for clubs and 1 for players. There is no change on idle days. This reduces upside sensitivity for high references and downside sensitivity below genesis.
 
 The single-game log caps remain 6% for clubs and 8% for players. The seven-day net limits remain 10% and 12%. The club floor is 500. Indicative bands use the v3 reserve without density variation and constrain the counter-side for club moves of at least 2%.
 
-## Candidate 3 replay
+## Candidate 4 replay through December 11, 2026
+
+The ranking comparison includes entities with an eligible appearance since July 1, 2026. This is a display filter only. All historical entities retain their computed values in index.csv. Filter last_played by that date and sort reference descending within players and clubs separately. The review targets influenced parameter selection. The engine does not use names or IDs to adjust valuations.
+
+| Player | Prior | Candidate 4 |
+|---|---:|---:|
+| Mbappé | 6,597 | 5,977 |
+| Kane | 5,635 | 5,884 |
+| Haaland | 3,413 | 5,068 |
+| Dembélé | 3,118 | 3,942 |
+| Olise | 3,523 | 3,905 |
+| Raphinha | 2,777 | 3,434 |
+| Yamal | 2,882 | 3,204 |
+
+Bayern led at 7,747, followed by Madrid at 7,087 and Barcelona at 6,996. Only 68 of 6,574 recently active players reached 2,000. The median was 999. The player curve and rank stability need independent forward evaluation, especially sensitivity near the upper tier. No single-match cap was hit. The 50/50 score check passed on both sides of every fixture. These results do not change production.
+
+## Historical candidate 3 replay
 
 Across 29,622 fixtures all 59,244 club scores equalled the arithmetic mean of the two exported component scores. All 24,069 player references matched candidate 2. At December 9 the leading clubs were Bayern 11,239, Madrid 10,923 and Barcelona 10,282. No further range tuning was applied. The prior calibration targets no longer hold.
 

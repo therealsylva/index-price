@@ -51,6 +51,12 @@ LOAD = np.array([[domain.get(k, 0) for k in METRICS] for domain in DOMAINS]) / 1
 BETA = WEIGHTS @ LOAD
 RATE = np.array([k.endswith("Rate") for k in METRICS])
 CONCEDED = METRICS.index("goalsConceded")
+# Preserve the 60% striker finishing budget. Only its internal split changes.
+ST = ROLES.index("ST")
+for metric, points in dict(
+    goals=85, otherOnTarget=8, bigChanceMissed=-5, totalOffside=-2
+).items():
+    BETA[ST, METRICS.index(metric)] = WEIGHTS[ST, 0] * points / 100
 assert np.allclose(abs(BETA).sum(axis=1), 1)
 
 
@@ -111,7 +117,7 @@ def response(performance, expected, actual, goals, sides, exposure):
     surprise = actual - expected
     # Players share the team's surprise but not the club's win/loss schedule.
     player = 0.85 * performance + 0.15 * surprise[sides]
-    q = player * (0.32 + 0.68 * player**2)
+    q = player * (0.35 + 0.70 * player**2)
     result = np.where(
         margin > 0,
         0.50 + 0.35 * (0.50 - expected),
@@ -130,9 +136,14 @@ def response(performance, expected, actual, goals, sides, exposure):
 def damp(q, reference_micros, is_club):
     """Reduce further moves away from genesis, without changing expectations."""
     distance = np.log(reference_micros / 1_000_000_000)
-    up = np.where(is_club, 0.90, 1.70) * np.maximum(
-        0, distance - np.where(is_club, 0.35, 1.10)
+    # Gradual extra resistance for high club references. Players have a
+    # longer runway from debut followed by a smooth quadratic taper.
+    club_up = 0.90 * np.maximum(0, distance - 0.35) + 2.75 * np.clip(
+        distance - 1.25, 0, 0.465
     )
+    player_up = 90 * np.maximum(0, distance - 1.50) ** 2
+    # Let exceptional scores approach the full upside cap.
+    up = np.where(is_club, club_up, player_up) * (1 - q**2)
     down = np.where(is_club, 3.0, 1.0) * np.maximum(0, -distance)
     return q / (1 + np.where(q > 0, up, down))
 
