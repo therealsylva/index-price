@@ -1,6 +1,6 @@
-# RC4 football replay · research candidate 1
+# RC4 football replay · research candidate 2
 
-**Hold for calibration.** The first run produced excessive long-run appreciation. Production references and publication pointers stay on RC3.
+**Research only.** The second run uses a calibrated response curve. It has no independent holdout. Production references and publication pointers stay on RC3.
 
 From the repository root with Python 3.12, use a fresh output directory outside the repository.
 
@@ -25,12 +25,37 @@ The calculator uses NumPy cohort statistics and SciPy distributions and optimiza
 
 Per-metric personalization starts after 90 equivalent appearances and rises to 70% at 120. Long evidence has a 720/900 day player/club half-life. Recent evidence uses a provisional 45-day half-life, with up to 25% influence on personal form. Confirmed zero minutes reduce recent evidence by 5%. Goal-related expectations use opponent attack or defence. The goal difference model uses Skellam probabilities with a Dixon–Coles low-score correction fitted every 30 days from prior forecasts. Other contextual coefficients are heuristic. This is a moment-based candidate, not a fully fitted regression suite.
 
-The statistical score blends 65% cohort and 35% contextual standardized deviation. The result score uses realized minus expected utility with a provisional ±0.12 decisive-result adjustment. Results carry 65% for clubs and 15% for players. A common nonlinear curve converts combined quality to log returns, capped at 6% for clubs and 8% for players. A seven-calendar-day net limiter restricts further moves to available headroom. Clubs retain the 500 floor. Candidate bands reuse the v3 reserve without density variation and constrain the counter-side for club moves of at least 2%. These are research settings only.
+## Candidate 2 scoring
 
-## First run findings
+The statistical score blends 65% cohort and 35% contextual standardized deviations. For players, combine 85% of the performance score with 15% of realized minus expected team utility. Apply the odd curve 0.32q + 0.68q³, prorated for minutes up to 90.
+
+For clubs let E be pre-match expected utility P(win) + P(draw)/3. It is not a win probability. Use the following result scores.
+
+- Win = 0.50 + 0.35 × (0.50 − E)
+- Draw = 2.40 × (0.425 − E)
+- Loss = −0.70 + 0.35 × (0.50 − E)
+
+Blend 65% result and 35% statistical performance. Each additional goal of margin up to three adds 0.06 to the absolute combined score in the result direction. Favourites drawing above E = 0.50 are capped at −2 × (E − 0.50) before movement limits. Close fixtures can still produce small draws. Decisive results keep their direction before the floor and rolling limits.
+
+The valuation step dampens repeated moves away from the initial 1,000. This uses the prior sporting reference only after forecasting. For positive scores divide by 1 + k × max(0, log(reference / 1000) − threshold). Clubs use k = 0.90 and threshold 0.35. Players use k = 1.70 and threshold 1.10. For negative scores divide by 1 + k × max(0, log(1000 / reference)), with k = 3 for clubs and 1 for players. There is no change on idle days. This reduces upside sensitivity for high references and downside sensitivity below genesis.
+
+The single-game log caps remain 6% for clubs and 8% for players. The seven-day net limits remain 10% and 12%. The club floor is 500. Indicative bands use the v3 reserve without density variation and constrain the counter-side for club moves of at least 2%.
+
+## Calibration record
+
+We compared global scoring variants against the requested club ordering and RC3 ranges on the replay history itself. There are no name or ID overrides. The reference feedback, draw curve and margin settings are experimental. This is in-sample calibration, so the ordering is not independent evidence of accuracy.
+
+| Same day, 9 December 2026 | RC3 | RC4 first | RC4 candidate 2 |
+|---|---:|---:|---:|
+| Bayern | 8,032 | 778,500 | 7,765 |
+| Real Madrid | 7,155 | 1,783,830 | 7,598 |
+| Barcelona | 7,060 | 1,142,315 | 7,551 |
+| PSG | 6,865 | 741,952 | 6,812 |
+| Manchester City | 2,675 | 368,652 | 5,177 |
+| Arsenal | 2,934 | 87,534 | 4,031 |
+
+Across fixtures with expected utility at least 0.60, geometric mean changes were +1.53% for 2,376 wins, −1.92% for 582 draws and −3.09% for 446 losses. Below 0.35 they were +2.61%, +0.92% and −1.99%. No single-match cap was hit. Among matched IDs with both December 9 values the Spearman rank correlation was 0.739 for 353 clubs and 0.284 for 12,060 players. Player stability needs further review.
 
 The input supplied 29,622 distinct matches from 5 August 2014 through 11 December 2026. The replay covered 612 clubs and 24,069 players. Of 928,471 movement rows, none broke continuity or exceeded the single-match cap. All final prices matched the last movement and lay within their bands.
-
-The maximum club reference was 1,783,829.97 for Real Madrid. Its mean log return was +1.206% across 621 matches. Mbappé averaged +1.097% over 432 appearances and Haaland +0.805% over 280. The ratio expanded to about 12.0. Only 31 movements hit the cap, all player movements. Ordinary sustained growth needs calibration before any activation.
 
 The raw fixture list has gaps, including 370 EPL games in 2017/18. A full profile here requires at least 11 active players on each side and recorded event evidence for each active player. 23,420 games passed, including 129 of 144 September and October European matches. The remaining games had partial coverage. There were 39,957 unknown-role player rows. Inactive historical players remain in the file. No retirement, settlement or instrument eligibility filter is applied. Individual event coverage within sparse rows, goalkeeper exposure, role fallback, late corrections and missing fixtures need review before production.

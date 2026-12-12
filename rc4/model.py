@@ -104,6 +104,43 @@ def ratio(x, n):
     return x / np.maximum(n, 1e-9)
 
 
+def response(performance, expected, actual, goals, sides, exposure):
+    """Map form and fixture outcomes to fractions of the single-match cap."""
+    n = len(goals)
+    margin = goals - goals[np.arange(n) ^ 1]
+    surprise = actual - expected
+    # Players share the team's surprise but not the club's win/loss schedule.
+    player = 0.85 * performance + 0.15 * surprise[sides]
+    q = player * (0.32 + 0.68 * player**2)
+    result = np.where(
+        margin > 0,
+        0.50 + 0.35 * (0.50 - expected),
+        np.where(
+            margin < 0, -0.70 + 0.35 * (0.50 - expected), 2.40 * (0.425 - expected)
+        ),
+    )
+    result += np.sign(margin) * (0.06 / 0.65) * np.clip(abs(margin) - 1, 0, 2)
+    club = 0.65 * result + 0.35 * performance[:n]
+    # A clear favourite dropping points must bear some of the disappointment
+    # even if the process score was exceptional. No fixed club list.
+    fav_draw = (margin == 0) & (expected > 0.5)
+    club[fav_draw] = np.minimum(club[fav_draw], -2 * (expected[fav_draw] - 0.5))
+    q[:n] = np.where(
+        margin == 0, club, np.sign(margin) * np.maximum(0.025, np.sign(margin) * club)
+    )
+    return np.clip(q, -1, 1) * np.minimum(1, exposure)
+
+
+def damp(q, reference_micros, is_club):
+    """Reduce further moves away from genesis, without changing expectations."""
+    distance = np.log(reference_micros / 1_000_000_000)
+    up = np.where(is_club, 0.90, 1.70) * np.maximum(
+        0, distance - np.where(is_club, 0.35, 1.10)
+    )
+    down = np.where(is_club, 3.0, 1.0) * np.maximum(0, -distance)
+    return q / (1 + np.where(q > 0, up, down))
+
+
 class Forecast:
     def __init__(self, size, leagues):
         self.last = np.full(size, -1)
@@ -167,9 +204,6 @@ class Forecast:
         expected = np.column_stack((win + draw / 3, loss + draw / 3)).ravel()
         actual = np.where(goals > goals[np.arange(clubs) ^ 1], 1.0, 0.0)
         actual = np.where(goals == goals[np.arange(clubs) ^ 1], 1 / 3, actual)
-        # Retain a reward for an expected win. A draw is scored against expectations.
-        result = actual - expected + 0.12 * np.sign(actual - 1 / 3)
-        result = np.clip(result, -1, 1)
         exposure = minutes / 90
         x, n = measurements(raw, exposure)
         # Poisson variance for counts, NB2 for overdispersion, binomial for rates.
@@ -185,14 +219,7 @@ class Forecast:
         z = 0.65 * surprise(base) + 0.35 * surprise(mean)
         score = (np.where(ready & (n > 0), z, 0) * BETA[roles]).sum(axis=1)
         performance = np.clip(score / 1.65, -1, 1)
-        blend = np.where(roles == CLUB, 0.65, 0.15)
-        quality = (1 - blend) * performance + blend * result[sides]
-        decisive = actual != 1 / 3
-        quality[:clubs] = np.where(
-            decisive,
-            np.sign(result) * np.maximum(0.025, np.sign(result) * quality[:clubs]),
-            quality[:clubs],
-        )
+        quality = response(performance, expected, actual, goals, sides, exposure)
         # Commit only after the whole day's expectations have been evaluated.
         for i, j in zip(home, away):
             if goals[i] <= 1 and goals[j] <= 1:
@@ -212,11 +239,4 @@ class Forecast:
         self.support[ids] += weight
         self.minutes[ids] += minutes
         self.last[ids] = day
-        return (
-            np.clip(quality * (0.55 + 0.65 * abs(quality)), -1, 1)
-            * np.minimum(1, exposure),
-            rates,
-            expected,
-            mean,
-            ready,
-        )
+        return quality, rates, expected, mean, ready

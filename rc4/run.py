@@ -10,7 +10,7 @@ from itertools import groupby
 from pathlib import Path
 
 import numpy as np
-from model import CLUB, ROLES, Forecast
+from model import CLUB, ROLES, Forecast, damp
 from source import COMPETITIONS, FIELDS, load
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -212,6 +212,7 @@ def main():
             model.miss(missed)
             if not np.isfinite(q).all():
                 raise ValueError("Nonfinite forecast")
+            q = damp(q, value[ids], roles == CLUB)
             cap = np.where(roles == CLUB, 60000, 80000)
             week = np.where(roles == CLUB, 100000, 120000)
             accumulated = rolling[:, ids].sum(axis=0)
@@ -303,7 +304,7 @@ def main():
                 "rc4_on_rc3_date",
             ]
         )
-        for i in np.argsort(-value):
+        for i in np.lexsort((np.asarray(keys), -value)):
             if not num[i]:
                 continue
             key = keys[i]
