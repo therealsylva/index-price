@@ -1,6 +1,6 @@
-# RC4 football replay · research candidate 2
+# RC4 football replay · research candidate 3
 
-**Research only.** The second run uses a calibrated response curve. It has no independent holdout. Production references and publication pointers stay on RC3.
+**Research only.** The third run tests equal club weights with the existing response curve. It has no independent holdout. Production references and publication pointers stay on RC3.
 
 From the repository root with Python 3.12, use a fresh output directory outside the repository.
 
@@ -25,7 +25,7 @@ The calculator uses NumPy cohort statistics and SciPy distributions and optimiza
 
 Per-metric personalization starts after 90 equivalent appearances and rises to 70% at 120. Long evidence has a 720/900 day player/club half-life. Recent evidence uses a provisional 45-day half-life, with up to 25% influence on personal form. Confirmed zero minutes reduce recent evidence by 5%. Goal-related expectations use opponent attack or defence. The goal difference model uses Skellam probabilities with a Dixon–Coles low-score correction fitted every 30 days from prior forecasts. Other contextual coefficients are heuristic. This is a moment-based candidate, not a fully fitted regression suite.
 
-## Candidate 2 scoring
+## Candidate 3 scoring
 
 The statistical score blends 65% cohort and 35% contextual standardized deviations. For players, combine 85% of the performance score with 15% of realized minus expected team utility. Apply the odd curve 0.32q + 0.68q³, prorated for minutes up to 90.
 
@@ -35,13 +35,19 @@ For clubs let E be pre-match expected utility P(win) + P(draw)/3. It is not a wi
 - Draw = 2.40 × (0.425 − E)
 - Loss = −0.70 + 0.35 × (0.50 − E)
 
-Blend 65% result and 35% statistical performance. Each additional goal of margin up to three adds 0.06 to the absolute combined score in the result direction. Favourites drawing above E = 0.50 are capped at −2 × (E − 0.50) before movement limits. Close fixtures can still produce small draws. Decisive results keep their direction before the floor and rolling limits.
+Add 6/65 per extra goal of margin up to a three-goal margin to the signed result magnitude. Bound the result and the statistical performance independently to [−1, 1]. The pre-dampening club score is their arithmetic mean. No result override follows the blend. The outcome coefficients above are hand-set. The statistical half uses 65% standardized deviation from the cohort and 35% from the contextual forecast. These benchmarks can coincide before maturity. Opponent adjustments apply to selected metrics only.
+
+In fixtures.csv the home and away result_score and stat_score columns contain the bounded inputs. The corresponding combined column is their mean, before price dampening and movement limits.
 
 The valuation step dampens repeated moves away from the initial 1,000. This uses the prior sporting reference only after forecasting. For positive scores divide by 1 + k × max(0, log(reference / 1000) − threshold). Clubs use k = 0.90 and threshold 0.35. Players use k = 1.70 and threshold 1.10. For negative scores divide by 1 + k × max(0, log(1000 / reference)), with k = 3 for clubs and 1 for players. There is no change on idle days. This reduces upside sensitivity for high references and downside sensitivity below genesis.
 
 The single-game log caps remain 6% for clubs and 8% for players. The seven-day net limits remain 10% and 12%. The club floor is 500. Indicative bands use the v3 reserve without density variation and constrain the counter-side for club moves of at least 2%.
 
-## Calibration record
+## Candidate 3 replay
+
+Across 29,622 fixtures all 59,244 club scores equalled the arithmetic mean of the two exported component scores. All 24,069 player references matched candidate 2. At December 9 the leading clubs were Bayern 11,239, Madrid 10,923 and Barcelona 10,282. No further range tuning was applied. The prior calibration targets no longer hold.
+
+## Candidate 2 historical calibration record (65% result, 35% statistics)
 
 We compared global scoring variants against the requested club ordering and RC3 ranges on the replay history itself. There are no name or ID overrides. The reference feedback, draw curve and margin settings are experimental. This is in-sample calibration, so the ordering is not independent evidence of accuracy.
 

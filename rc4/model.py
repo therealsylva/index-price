@@ -119,16 +119,12 @@ def response(performance, expected, actual, goals, sides, exposure):
             margin < 0, -0.70 + 0.35 * (0.50 - expected), 2.40 * (0.425 - expected)
         ),
     )
-    result += np.sign(margin) * (0.06 / 0.65) * np.clip(abs(margin) - 1, 0, 2)
-    club = 0.65 * result + 0.35 * performance[:n]
-    # A clear favourite dropping points must bear some of the disappointment
-    # even if the process score was exceptional. No fixed club list.
-    fav_draw = (margin == 0) & (expected > 0.5)
-    club[fav_draw] = np.minimum(club[fav_draw], -2 * (expected[fav_draw] - 0.5))
-    q[:n] = np.where(
-        margin == 0, club, np.sign(margin) * np.maximum(0.025, np.sign(margin) * club)
-    )
-    return np.clip(q, -1, 1) * np.minimum(1, exposure)
+    # Preserve candidate 2's goal-margin increment inside the result component.
+    result += np.sign(margin) * (6 / 65) * np.clip(abs(margin) - 1, 0, 2)
+    result = np.clip(result, -1, 1)
+    # Both inputs share the same bounds. No outcome override after blending.
+    q[:n] = (result + performance[:n]) / 2
+    return np.clip(q, -1, 1) * np.minimum(1, exposure), result
 
 
 def damp(q, reference_micros, is_club):
@@ -219,7 +215,9 @@ class Forecast:
         z = 0.65 * surprise(base) + 0.35 * surprise(mean)
         score = (np.where(ready & (n > 0), z, 0) * BETA[roles]).sum(axis=1)
         performance = np.clip(score / 1.65, -1, 1)
-        quality = response(performance, expected, actual, goals, sides, exposure)
+        quality, result = response(
+            performance, expected, actual, goals, sides, exposure
+        )
         # Commit only after the whole day's expectations have been evaluated.
         for i, j in zip(home, away):
             if goals[i] <= 1 and goals[j] <= 1:
@@ -239,4 +237,4 @@ class Forecast:
         self.support[ids] += weight
         self.minutes[ids] += minutes
         self.last[ids] = day
-        return quality, rates, expected, mean, ready
+        return quality, rates, expected, mean, ready, result, performance[:clubs]

@@ -140,6 +140,12 @@ def main():
             "both_full",
             "expected_home",
             "expected_away",
+            "home_result_score",
+            "away_result_score",
+            "home_stat_score",
+            "away_stat_score",
+            "home_combined",
+            "away_combined",
         ]
     )
     # Read bounded chunks so memory does not grow with the replay length.
@@ -206,12 +212,13 @@ def main():
             club_raw[:, conceded] = goals[np.arange(clubs) ^ 1]
             raw = np.vstack([club_raw, people_raw])
             status = np.r_[complete, observed]
-            q, rates, expected, forecast, ready = model.evaluate(
+            q, rates, expected, forecast, ready, result, performance = model.evaluate(
                 day, ids, roles, teams[sides], venue[sides], sides, goals, mins, raw
             )
             model.miss(missed)
             if not np.isfinite(q).all():
                 raise ValueError("Nonfinite forecast")
+            combined = q[:clubs].copy()
             q = damp(q, value[ids], roles == CLUB)
             cap = np.where(roles == CLUB, 60000, 80000)
             week = np.where(roles == CLUB, 100000, 120000)
@@ -260,6 +267,9 @@ def main():
                         *active[k : k + 2],
                         int(ok),
                         *rates[k : k + 2],
+                        *result[k : k + 2],
+                        *performance[k : k + 2],
+                        *combined[k : k + 2],
                     ]
                 )
             for j, i in enumerate(ids):
