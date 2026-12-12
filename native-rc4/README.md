@@ -1,0 +1,7 @@
+# Native RC4 reference migration
+
+This adapter publishes the approved RC4 release through the native backend's existing public-price importer and market lifecycle. It uses the prior reference and last movement metadata extracted from the approved full replay. The compact wire release carries all 24,681 references and one real last movement per entity; the complete replay is archived separately. The last movement's UTC date is represented at end-of-day precision because exact fixture completion timestamps were not retained. The existing public archive is not deleted.
+
+Generate in a fresh directory with `python3 native-rc4/prepare_rc4.py /tmp/rc4-wire`. The approved RC4 release and metadata checksums must match. Preview with `/usr/local/bin/node native-rc4/apply_rc4.mjs /tmp/rc4-wire`. Apply with the same command plus `--apply` after backing up native PostgreSQL and stopping the maker. The API and matching engine must stay running to process lifecycle corrections. Check runtime fences and bands before restarting the API.
+
+The adapter deliberately retains existing market identities and pair definitions. It migrates references even with the old 38-contract registry. The 37-market identity changes and SYN archive activation are distinct follow-up operations. The adapter does not clear trading state or reset accounts. It refuses newer/live publications rather than overwriting them. No automatic RC3 forward calculation should be used after this switch; prepare new RC4 releases separately.
