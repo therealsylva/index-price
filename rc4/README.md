@@ -1,6 +1,6 @@
-# RC4 football replay · research candidate 5
+# RC4 football replay · official methodology
 
-**Research only.** The fifth run keeps clubs at 50/50 and players at 85/15. It was calibrated on the historical replay using indicative tiers and named examples. It has no independent holdout. Production references and publication pointers stay on RC3.
+[RC4](../docs/RC4-methodology.md) supersedes RC3. The approved fifth calibration keeps clubs at 50/50 and players at 85/15. It was calibrated on the historical replay using indicative tiers and named examples. It has no independent holdout. The official release pointer is [current.json](current.json). See the [update guide](../README.md) for publication.
 
 From the repository root with Python 3.12, use a fresh output directory outside the repository.
 
@@ -25,7 +25,7 @@ The calculator uses NumPy cohort statistics and SciPy distributions and optimiza
 
 Per-metric personalization starts after 90 equivalent appearances and rises to 70% at 120. Long evidence has a 720/900 day player/club half-life. Recent evidence uses a provisional 45-day half-life, with up to 25% influence on personal form. Confirmed zero minutes reduce recent evidence by 5%. Goal-related expectations use opponent attack or defence. The goal difference model uses Skellam probabilities with a Dixon–Coles low-score correction fitted every 30 days from prior forecasts. Other contextual coefficients are heuristic. This is a moment-based candidate, not a fully fitted regression suite.
 
-## Candidate 5 scoring
+## RC4 scoring
 
 The statistical score blends 65% cohort and 35% contextual standardized deviations. For players, combine 85% of the performance score with 15% of realized minus expected team utility. With q denoting this blend and f = max(0, 1 − prior minutes / 8100), apply 0.35q + 0.70q³ + 0.35fq(1 − q²) clipped to ±1, prorated for minutes up to 90. Strikers retain a 60% finishing budget. Within that budget, goals take 85%, other shots on target 8%, big chances missed 5% and offsides 2%. The last two enter negatively. All other roles retain their prior weights.
 
@@ -48,9 +48,9 @@ For negative scores divide by 1 + k × max(0, log(1000 / reference)), with k = 3
 
 The single-game log caps remain 6% for clubs and 8% for players. The seven-day net limits remain 10% and 12%. The club floor is 500. Indicative bands use the v3 reserve without density variation and constrain the counter-side for club moves of at least 2%.
 
-## Candidate 5 replay through December 11, 2026
+## Approved replay through December 11, 2026
 
-The new markets.csv ranks 15 clubs, 14 athletes and eight alphabetical pairs separately. The selection uses the November 6 roster, excluding OSI from the shortlist while retaining historical records. LMY/RAPH and MBP/VJR replace the Yamal–Mbappé and Vinícius–Raphinha pairs. Pair values use 1,000 times the ratio and the wider leg percentage on each side. This is an offline proposed roster. League eligibility is manually reviewed. No live instrument IDs, orders or positions change.
+The new markets.csv ranks 15 clubs, 14 athletes and eight alphabetical pairs separately. The selection uses the November 6 roster, excluding OSI from the shortlist while retaining historical records. LMY/RAPH and MBP/VJR replace the Yamal–Mbappé and Vinícius–Raphinha pairs. Pair values use 1,000 times the ratio and the wider leg percentage on each side. This is an approved RC4 roster. League eligibility is manually reviewed. No live instrument IDs, orders or positions change.
 
 Club gains encounter resistance later, then stronger resistance above about 3,857. Early player moves respond more in both directions until 8,100 prior minutes. These are shared rules. On 29,622 games, Liverpool rose from 3,494 to 3,792 but fell from tenth to twelfth among recently active clubs. Palmer rose from 1,508 to 1,741 and from 153rd to 119th among recently active players. Recent means played since July 1, 2026. All 928,471 updates passed continuity and single-game cap checks. Both club scores matched the 50/50 rule in every game. The supplied data gaps below still apply.
 

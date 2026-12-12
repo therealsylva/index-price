@@ -1,0 +1,10 @@
+{
+  "methodology": "RC4",
+  "asOf": "2026-12-11",
+  "games": 29622,
+  "sha256": {
+    "markets.csv": "e6df9adf14880cfe661e29d369227e771e2bdcbe044625c61978cd3b2635efbb",
+    "prices.csv.gz": "dafdf599623409224750b4b815747bbc78383b442b1becd0a0a2634cea294f0d",
+    "summary.json": "42fe44163ac444e914065372096494fa851a2e862f48309bfdaa2db3b8b3c5ff"
+  }
+}
