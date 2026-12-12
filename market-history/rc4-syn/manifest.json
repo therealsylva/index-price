@@ -1,0 +1,233 @@
+{
+  "label": "SYN",
+  "methodology": "RC4",
+  "intervalSeconds": 300,
+  "start": "2025-08-01T00:00:00Z",
+  "endExclusive": "2026-12-12T00:00:00Z",
+  "markets": 37,
+  "bars": 5306688,
+  "files": {
+    "ACM-INT": {
+      "bars": 143424,
+      "boundaryGaps": 55,
+      "bytes": 3441721,
+      "sha256": "81dc93c741c8e3bf09c0d10d4f64010e55c369edf458f629e7bdc391097b8668"
+    },
+    "ACM": {
+      "bars": 143424,
+      "boundaryGaps": 32,
+      "bytes": 3562848,
+      "sha256": "a3b3c31c9c17afb8a2237cbb858d82846eca672572ea89d9f21514e407d971c2"
+    },
+    "ARS-CHE": {
+      "bars": 143424,
+      "boundaryGaps": 51,
+      "bytes": 3507801,
+      "sha256": "5c3e3f9125b810febaa860ce929f8376ebff17a08e5034f216bcc405a9892219"
+    },
+    "ARS": {
+      "bars": 143424,
+      "boundaryGaps": 33,
+      "bytes": 3595615,
+      "sha256": "bff0f385e2e810260b1451eca9d9ae1bd914654aacbc30066782cee2f8d31f68"
+    },
+    "ATM": {
+      "bars": 143424,
+      "boundaryGaps": 34,
+      "bytes": 3584663,
+      "sha256": "664e7be93f5bf72a36799b5d897d56865b678e025adaefadd73b07f777cbe30b"
+    },
+    "BAR-RMD": {
+      "bars": 143424,
+      "boundaryGaps": 52,
+      "bytes": 3464820,
+      "sha256": "236bce33884f6e03210e7592e3b3c91480ca0a81208c96aa7153064bc425eb16"
+    },
+    "BAR": {
+      "bars": 143424,
+      "boundaryGaps": 32,
+      "bytes": 3625698,
+      "sha256": "c741bf64ae300aad593e14a92ab97c799c1d48952ee7daa9e659968214aec173"
+    },
+    "BAY-BVB": {
+      "bars": 143424,
+      "boundaryGaps": 44,
+      "bytes": 3538098,
+      "sha256": "bff5c17d80b1bc9c0ed4b8d61adb1a7ee288739aebe15ba4dd6c01d3d625ac29"
+    },
+    "BAY": {
+      "bars": 143424,
+      "boundaryGaps": 27,
+      "bytes": 3638345,
+      "sha256": "cfd333797960ba3a9c63498c60d4f6ef3d2458647dbb7b29aa0327c04a9e4718"
+    },
+    "BJL": {
+      "bars": 143424,
+      "boundaryGaps": 15,
+      "bytes": 3543802,
+      "sha256": "d56981550bb1272f80c15207562a5ca10d5476d32630dc1c9bc34d167f2960e9"
+    },
+    "BRUNO": {
+      "bars": 143424,
+      "boundaryGaps": 18,
+      "bytes": 3535477,
+      "sha256": "425d0cbc2ff87b5d98a39abee2143968866e62f4411d8966c5895727ff3c7d3f"
+    },
+    "BVB": {
+      "bars": 143424,
+      "boundaryGaps": 31,
+      "bytes": 3571580,
+      "sha256": "c9df6f3067f650afe133ae49cf5aff72604c3fac72e868ee9632c70a869e9311"
+    },
+    "CHE": {
+      "bars": 143424,
+      "boundaryGaps": 36,
+      "bytes": 3571445,
+      "sha256": "c1ab3a3161875806ad027540759b987ce45ff5eedeee7ceacdd5afc2227d3cb9"
+    },
+    "DEM": {
+      "bars": 143424,
+      "boundaryGaps": 16,
+      "bytes": 3576023,
+      "sha256": "127a4adb5fe45f492c91c3dff5ad7a3091e7daba645468f0cef385007839f513"
+    },
+    "HLD-MBP": {
+      "bars": 143424,
+      "boundaryGaps": 47,
+      "bytes": 3472836,
+      "sha256": "523013161998fd6faeddf3c53e7b672d2e1d9c13b76d68251e387f766002112e"
+    },
+    "HLD": {
+      "bars": 143424,
+      "boundaryGaps": 32,
+      "bytes": 3601879,
+      "sha256": "65274ee0506bb116243555fef85be2a4acf56754974b8b39d3cbde643f4eff86"
+    },
+    "INT": {
+      "bars": 143424,
+      "boundaryGaps": 40,
+      "bytes": 3598858,
+      "sha256": "0b283e202a5f41885958b361bee542f5092f18a80b6a2eea6aff8738c430228d"
+    },
+    "JUV": {
+      "bars": 143424,
+      "boundaryGaps": 25,
+      "bytes": 3577679,
+      "sha256": "bf1231602dd43bccb646a61754d81356f0556bc5fa1544a30dcabbb8b487d994"
+    },
+    "KANE": {
+      "bars": 143424,
+      "boundaryGaps": 13,
+      "bytes": 3608478,
+      "sha256": "acc100889cbf507ed9458fd479a543b16a70451f406196492d50d5f1af96bdd3"
+    },
+    "LIV": {
+      "bars": 143424,
+      "boundaryGaps": 20,
+      "bytes": 3594437,
+      "sha256": "7fd4c9c3cba84a4d16715c9ac398141040aa65d57b1bff17d278cf10ce7b3a32"
+    },
+    "LMY-RAPH": {
+      "bars": 143424,
+      "boundaryGaps": 38,
+      "bytes": 3463750,
+      "sha256": "813ce9e69368756463fa14f90d2ba8439b54d52665570e81479789653d723cb9"
+    },
+    "LMY": {
+      "bars": 143424,
+      "boundaryGaps": 31,
+      "bytes": 3564510,
+      "sha256": "207ffb68645c924dc24c4415e17693216c39094ad4e4515970a84d063acc6f18"
+    },
+    "MBP-VJR": {
+      "bars": 143424,
+      "boundaryGaps": 40,
+      "bytes": 3529197,
+      "sha256": "60b863b40c739c20891892f17373f699d57f90c7ed12462c6b33921f32c15d05"
+    },
+    "MBP": {
+      "bars": 143424,
+      "boundaryGaps": 34,
+      "bytes": 3616883,
+      "sha256": "25c9f69179fd0fea173db8990744aa78f0c774f91c4a2196c0327b4e05a2503e"
+    },
+    "MCI-MUN": {
+      "bars": 143424,
+      "boundaryGaps": 45,
+      "bytes": 3548973,
+      "sha256": "0f13193839b4ef8a98213a9e60dca5d18a842015536e4f1820d5d10358d76b83"
+    },
+    "MCI": {
+      "bars": 143424,
+      "boundaryGaps": 24,
+      "bytes": 3614888,
+      "sha256": "40fb59e61794c1c854f1162dd0ce141ea4b03dffe756ebc1baee2ded2fed3b60"
+    },
+    "MUN": {
+      "bars": 143424,
+      "boundaryGaps": 33,
+      "bytes": 3552976,
+      "sha256": "e53b47b64082e901b7845f163a5ef8e428ca3c5080d3ce5b41824abc72a9147b"
+    },
+    "MUS": {
+      "bars": 143424,
+      "boundaryGaps": 10,
+      "bytes": 3512784,
+      "sha256": "a0ff9b24847f89d4a660dbe784ba40a6d460319f98e6f7aa9aef01089cd5f84a"
+    },
+    "OLI": {
+      "bars": 143424,
+      "boundaryGaps": 23,
+      "bytes": 3566515,
+      "sha256": "3ebb1d5c37b3a47922050e7ea49f5c3847d58a3f48e7f2bbbeb028c9b879f71c"
+    },
+    "PAL": {
+      "bars": 143424,
+      "boundaryGaps": 9,
+      "bytes": 3504128,
+      "sha256": "a206817009bbda352cbac7a3679b581ebc0b78a025daaebe2995c0c15836cd2b"
+    },
+    "PSG": {
+      "bars": 143424,
+      "boundaryGaps": 19,
+      "bytes": 3625889,
+      "sha256": "1f5e9088f42d8a24339982f769ed1d2d7cbe3ce7ada895546b5975db829314ed"
+    },
+    "RAPH": {
+      "bars": 143424,
+      "boundaryGaps": 24,
+      "bytes": 3545640,
+      "sha256": "9f82e28b8971ee5e6ac563821f8aae3d5433d5af643b774d194f2f06be79fb74"
+    },
+    "RMD": {
+      "bars": 143424,
+      "boundaryGaps": 36,
+      "bytes": 3630349,
+      "sha256": "2abd63d6decf7696cbcda8ea25770e43ee77fc466da94a43d046d62363dbfbb8"
+    },
+    "ROD": {
+      "bars": 143424,
+      "boundaryGaps": 14,
+      "bytes": 3572978,
+      "sha256": "250f04e9256b4666706f3511d3eb31a96ce22626e70aef9ddb2e881a2a6d8c85"
+    },
+    "SAKA": {
+      "bars": 143424,
+      "boundaryGaps": 13,
+      "bytes": 3535676,
+      "sha256": "f5d668f04918223abf0af83ffc2c65d81b9904891d19fb03914221b52016850e"
+    },
+    "TOT": {
+      "bars": 143424,
+      "boundaryGaps": 30,
+      "bytes": 3532825,
+      "sha256": "c2a5e26edaa7e3234b46dc7b63f76e696f8102c68639c3c223c8895ef528f69b"
+    },
+    "VJR": {
+      "bars": 143424,
+      "boundaryGaps": 21,
+      "bytes": 3560696,
+      "sha256": "b1e92ee3d9cfa2235fb3f15d6c96545953663b1696ef0d595020a97f7280ff84"
+    }
+  }
+}
