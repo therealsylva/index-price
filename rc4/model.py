@@ -110,14 +110,16 @@ def ratio(x, n):
     return x / np.maximum(n, 1e-9)
 
 
-def response(performance, expected, actual, goals, sides, exposure):
+def response(performance, expected, actual, goals, sides, exposure, prior_minutes):
     """Map form and fixture outcomes to fractions of the single-match cap."""
     n = len(goals)
     margin = goals - goals[np.arange(n) ^ 1]
     surprise = actual - expected
     # Players share the team's surprise but not the club's win/loss schedule.
     player = 0.85 * performance + 0.15 * surprise[sides]
-    q = player * (0.35 + 0.70 * player**2)
+    # Symmetric price discovery fades over the first 90 full appearances.
+    discovery = 0.35 * np.clip(1 - prior_minutes / (90 * 90), 0, 1)
+    q = player * (0.35 + 0.70 * player**2 + discovery * (1 - player**2))
     result = np.where(
         margin > 0,
         0.50 + 0.35 * (0.50 - expected),
@@ -138,8 +140,8 @@ def damp(q, reference_micros, is_club):
     distance = np.log(reference_micros / 1_000_000_000)
     # Gradual extra resistance for high club references. Players have a
     # longer runway from debut followed by a smooth quadratic taper.
-    club_up = 0.90 * np.maximum(0, distance - 0.35) + 2.75 * np.clip(
-        distance - 1.25, 0, 0.465
+    club_up = 0.90 * np.maximum(0, distance - 0.55) + 4.0 * np.clip(
+        distance - 1.35, 0, 0.37
     )
     player_up = 90 * np.maximum(0, distance - 1.50) ** 2
     # Let exceptional scores approach the full upside cap.
@@ -227,7 +229,7 @@ class Forecast:
         score = (np.where(ready & (n > 0), z, 0) * BETA[roles]).sum(axis=1)
         performance = np.clip(score / 1.65, -1, 1)
         quality, result = response(
-            performance, expected, actual, goals, sides, exposure
+            performance, expected, actual, goals, sides, exposure, self.minutes[ids]
         )
         # Commit only after the whole day's expectations have been evaluated.
         for i, j in zip(home, away):

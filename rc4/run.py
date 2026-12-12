@@ -62,6 +62,52 @@ def limits(ref, delta, club, profile, policy):
     return lo, hi
 
 
+def export_markets(out):
+    """Build the candidate roster separately from historical instruments."""
+    from decimal import Decimal
+    from market_history import pair_band
+
+    source = ROOT / "market-history/2026-11-06/inputs/instruments.json"
+    roster = json.loads(source.read_text())
+    with (out / "index.csv").open() as f:
+        index = {r["entity_id"]: r for r in csv.DictReader(f)}
+    legs = {}
+    with (out / "markets.csv").open("w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(
+            ["kind", "rank", "symbol", "name", "reference", "lower", "upper"]
+        )
+        for kind in ("clubs", "athletes", "pairs"):
+            rows = []
+            if kind == "pairs":
+                for symbol in (
+                    "BAR/RMD",
+                    "MCI/MUN",
+                    "ACM/INT",
+                    "BAY/BVB",
+                    "ARS/CHE",
+                    "HLD/MBP",
+                    "LMY/RAPH",
+                    "MBP/VJR",
+                ):
+                    a, b = symbol.split("/")
+                    rows.append((symbol, symbol, pair_band(legs[a], legs[b])))
+            else:
+                for symbol, name, key, _ in roster[kind]:
+                    if symbol == "OSI":
+                        continue
+                    legs[symbol] = tuple(
+                        int(Decimal(index[key][col]) * 1_000_000)
+                        for col in ("reference", "lower", "upper")
+                    )
+                    rows.append((symbol, name, legs[symbol]))
+            rows.sort(key=lambda row: -row[2][0])
+            for rank, (symbol, name, values) in enumerate(rows, 1):
+                writer.writerow(
+                    [kind, rank, symbol, name, *(f"{v / 1e6:.6f}" for v in values)]
+                )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
@@ -342,6 +388,7 @@ def main():
                     comparison[0][i] / 1e6 if comparison and comparison[1][i] else "",
                 ]
             )
+    export_markets(out)
     report = dict(
         first=str(games[0][2]),
         last=str(games[-1][2]),
