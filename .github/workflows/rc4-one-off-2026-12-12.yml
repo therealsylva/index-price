@@ -1,0 +1,69 @@
+name: One-off RC4 replay through 2026-12-12
+on:
+  push:
+    branches: [ops/rc4-replay-2026-12-12]
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch full approved provider snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/opta"
+          base=https://github.com/peteowen1/pannadata/releases/download/opta-latest
+          for name in fixtures lineups player_stats; do
+            curl --fail --location --retry 3 "$base/opta_$name.parquet" -o "$RUNNER_TEMP/opta/opta_$name.parquet"
+          done
+          sha256sum "$RUNNER_TEMP"/opta/*.parquet
+      - name: Replay and verify candidate release
+        shell: bash
+        run: |
+          set -euo pipefail
+          git switch -c rc4/update-2026-12-12 origin/main
+          python -m pip install -r rc4/requirements.txt
+          python tools/update.py --verify
+          python tools/update.py "$RUNNER_TEMP/opta" "$RUNNER_TEMP/rc4-audit" --through 2026-12-12 --publish
+          python tools/update.py --verify
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+          current = json.loads(Path("rc4/current.json").read_text())
+          assert current["asOf"] == "2026-12-12", current
+          assert current["games"] > 29622, current
+          path = Path("rc4/releases/2026-12-12/markets.csv")
+          with path.open() as f:
+              new = {r["symbol"]: r for r in csv.DictReader(f)}
+          with Path("rc4/releases/2026-12-11/markets.csv").open() as f:
+              old = {r["symbol"]: r for r in csv.DictReader(f)}
+          assert len(new) == 37 and new.keys() == old.keys()
+          print(json.dumps(current, indent=2))
+          for sym, row in new.items():
+              change = (float(row["reference"]) / float(old[sym]["reference"]) - 1) * 100
+              print(f'{sym}: {old[sym]["reference"]} -> {row["reference"]} ({change:+.4f}%)')
+          with (Path(__import__("os").environ["RUNNER_TEMP"]) / "rc4-audit/fixtures.csv").open() as f:
+              reader = csv.DictReader(f)
+              print("Fixture columns:", reader.fieldnames)
+              for row in reader:
+                  if any(str(v).startswith("2026-12-12") for v in row.values()):
+                      print(json.dumps(row))
+          PY
+          git status --short
+      - name: Push isolated candidate release for manual reconciliation and review
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rc4/current.json rc4/releases/2026-12-12
+          git commit -m "Stage RC4 candidate release through December 12, 2026"
+          git push origin HEAD:refs/heads/rc4/update-2026-12-12
