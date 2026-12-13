@@ -4,13 +4,12 @@
 
 ## Update the index
 
-Use Python 3.12. Routine updates consume a private checkpoint and only newly completed, reconciled match statistics. The existing prices alone cannot reconstruct the forecast. Bootstrap the checkpoint once from the exact historical Opta snapshot used for the published baseline.
+Use Python 3.12. Routine updates consume a private checkpoint and only newly completed, reconciled match statistics. The existing prices alone cannot reconstruct the forecast. Use the private checkpoint bound to rc4/current.json. The December 12 release combines Opta and FotMob. A fresh Opta download alone cannot reconstruct that release.
 
 ```sh
 python3 -m pip install -r rc4/requirements.txt
 npm run verify
-npm run update -- "$HISTORICAL_SOURCE" "$BOOTSTRAP_OUT" --through 2026-12-11 --bootstrap
-npm run update -- "$BATCH_JSON" "$OUT" --through "$DAY" --checkpoint "$BOOTSTRAP_OUT/checkpoint.npz" --publish
+npm run update -- "$BATCH_JSON" "$OUT" --through "$DAY" --checkpoint "$CURRENT_CHECKPOINT" --calendar "$SCHEDULE_JSON" --publish
 npm run verify
 ```
 

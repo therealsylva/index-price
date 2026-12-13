@@ -25,9 +25,17 @@ from player profiles using the existing RC4 rules.
 
 FotMob IDs must be cross-referenced to canonical RC4 entities; do not
 create duplicate players or clubs by switching providers. A raw FotMob
-payload is not this schema. The automatic provider-to-canonical adapter
-and fixture completeness verification are separate tasks; manual
-normalized batches are supported now.
+payload is not this schema. Run `python rc4/fotmob.py < request.json > fixture.json`. The request contains
+a canonical fixture without players and a mapping object with numeric FotMob
+match, home and away IDs plus players keyed by FotMob ID with canonical ID
+values. Optional new_unused lists verified first-time unused substitutes
+without a canonical record. Crosswalks require human review. Unavailable
+metrics stay null. Resolve own goals manually if scorer totals differ.
+
+Pass a separate --calendar JSON with from, through and matches, containing
+the independent schedule mapped to the same match_id, date, competition,
+home and away IDs and goals. The updater checks agreement. The operator
+must verify that the schedule was obtained independently.
 
 The generated checkpoint contains forecast accumulators, not just
 prices. Keep it in durable private storage, and retain the original

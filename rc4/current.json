@@ -1,10 +1,11 @@
 {
   "methodology": "RC4",
-  "asOf": "2026-12-11",
-  "games": 29622,
+  "asOf": "2026-12-12",
+  "games": 29644,
   "sha256": {
-    "markets.csv": "e6df9adf14880cfe661e29d369227e771e2bdcbe044625c61978cd3b2635efbb",
-    "prices.csv.gz": "dafdf599623409224750b4b815747bbc78383b442b1becd0a0a2634cea294f0d",
-    "summary.json": "42fe44163ac444e914065372096494fa851a2e862f48309bfdaa2db3b8b3c5ff"
-  }
+    "markets.csv": "8d17a50db6829a77856d6dd01a24abc82d4e1913f02b7524de8a4c9483fe278e",
+    "prices.csv.gz": "b5c46732e612a1d29f4172e613697f8b03e722b5f9121df9a2c9530c539ca856",
+    "summary.json": "76fdb2f8a05c1f7fcbd8879721c95391a3fea575a6f42209a3317b165aec34de"
+  },
+  "checkpointSha256": "0d83a885df4394fecaedba4ad09b00cc90f59947c9d333d3e30a7ec4cb4613cc"
 }

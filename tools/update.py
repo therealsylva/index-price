@@ -22,6 +22,24 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def reconcile(batch_path, calendar_path):
+    """Compare a separate final schedule to the batch, including both scores."""
+    if batch_path.samefile(calendar_path):
+        raise ValueError("Supply a separate reviewed schedule")
+    batch = json.loads(batch_path.read_text())
+    schedule = json.loads(calendar_path.read_text())
+    if any(batch[k] != schedule[k] for k in ("from", "through")):
+        raise ValueError("Different schedule window")
+
+    def signature(f):
+        return (f["match_id"], f["date"], f["competition"], f["home"]["id"],
+                f["away"]["id"], f["home"]["goals"], f["away"]["goals"])
+
+    expected = sorted(signature(f) for f in schedule["matches"])
+    if not expected or expected != sorted(signature(f) for f in batch["fixtures"]):
+        raise ValueError("Schedule differs from completed fixtures or final scores")
+
+
 def verify():
     info = json.loads(CURRENT.read_text())
     folder = RC4 / "releases" / date.fromisoformat(info["asOf"]).isoformat()
@@ -94,6 +112,7 @@ def main():
         description=__doc__, epilog="Use --verify alone to check the current release."
     )
     parser.add_argument("source", type=Path, help="Reconciled normalized match JSON (or historical Opta directory for --bootstrap)")
+    parser.add_argument("--calendar", type=Path, help="Independently reconciled final schedule")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--checkpoint", type=Path, help="Private checkpoint from the current release")
     mode.add_argument("--bootstrap", action="store_true", help="Reconstruct the current published baseline once")
@@ -117,6 +136,9 @@ def main():
     else:
         if args.through.isoformat() <= old["asOf"] or not args.source.is_file():
             parser.error("Routine updates require a reconciled JSON batch advancing the cutoff")
+        if not args.calendar:
+            parser.error("Supply --calendar for routine updates")
+        reconcile(args.source, args.calendar)
         if old.get("checkpointSha256") and digest(args.checkpoint) != old["checkpointSha256"]:
             raise ValueError("Checkpoint checksum differs from the current release")
     subprocess.run(
