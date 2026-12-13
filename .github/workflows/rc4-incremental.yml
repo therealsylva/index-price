@@ -1,0 +1,96 @@
+name: RC4 incremental verification
+on:
+  pull_request:
+    paths: ['rc4/**', 'tools/update.py', '.github/workflows/rc4-incremental.yml']
+  push:
+    branches: [fix/rc4-incremental-state]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checkpoint-unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r rc4/requirements.txt
+      - run: python rc4/test_incremental.py
+      - run: python tools/update.py --verify
+  bootstrap-and-parity:
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/fix/rc4-incremental-state'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r rc4/requirements.txt
+      - name: Reconstruct approved baseline privately on ephemeral runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/opta"
+          for name in fixtures lineups player_stats; do
+            curl --fail --location --retry 3 "https://github.com/peteowen1/pannadata/releases/download/opta-latest/opta_$name.parquet" -o "$RUNNER_TEMP/opta/opta_$name.parquet"
+          done
+          sha256sum "$RUNNER_TEMP"/opta/*.parquet
+          python tools/update.py "$RUNNER_TEMP/opta" "$RUNNER_TEMP/bootstrap" --through 2026-12-11 --bootstrap
+      - name: Extract a normalized delta for split replay equivalence test only
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=rc4 python - <<'PY'
+          import json, os
+          from datetime import date
+          from pathlib import Path
+          from source import FIELDS, load
+          tmp = Path(os.environ["RUNNER_TEMP"])
+          games, db = load(tmp / "opta", date(2026, 12, 12))
+          fixtures = []
+          for g in games:
+              if str(g[2]) != "2026-12-12":
+                  continue
+              players = []
+              for row in db.execute("select * from appearances where game=? order by side_id,player_id", [g[0]]).fetchall():
+                  _, side, pid, name, pos, flank, sub, mins, observed, *stats = row
+                  if mins is None or mins < 0:
+                      continue
+                  players.append(dict(id=pid, name=name, side=side, minutes=mins,
+                                      position=pos, flank=flank, sub_position=sub,
+                                      stats=dict(zip(FIELDS, (x or 0 for x in stats))) if observed else None))
+              fixtures.append(dict(match_id=g[1], date=str(g[2]), competition=g[3], season=g[4],
+                                   status="Played", neutral=g[11],
+                                   home=dict(id=g[5], name=g[7], goals=g[9]),
+                                   away=dict(id=g[6], name=g[8], goals=g[10]), players=players))
+          # This is an equivalence test fixture, NOT independently reconciled production input.
+          batch = dict(fixtures=fixtures, expected_match_ids=[f["match_id"] for f in fixtures],
+                       **{"from":"2026-12-11", "through":"2026-12-12"})
+          (tmp / "delta.json").write_text(json.dumps(batch))
+          print("Test delta fixture count:", len(fixtures))
+          if len(fixtures) != 21:
+              print("::warning::December 12 schedule has 21 completed top-five-league fixtures; this provider delta is incomplete. Do not publish.")
+          PY
+      - name: Compare restored incremental calculation with continuous replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/update.py "$RUNNER_TEMP/delta.json" "$RUNNER_TEMP/incremental" --through 2026-12-12 --checkpoint "$RUNNER_TEMP/bootstrap/checkpoint.npz"
+          python rc4/run.py "$RUNNER_TEMP/opta" "$RUNNER_TEMP/continuous" --through 2026-12-12
+          python - <<'PY'
+          import csv, json, os
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"])
+          a, b = p / "incremental", p / "continuous"
+          for filename in ("index.csv", "markets.csv"):
+              with (a / filename).open() as x, (b / filename).open() as y:
+                  rows_a, rows_b = list(csv.DictReader(x)), list(csv.DictReader(y))
+              assert rows_a == rows_b, filename
+          assert json.loads((a / "summary.json").read_text()) == json.loads((b / "summary.json").read_text())
+          print("Exact split replay parity: references, bands, market projections, historical summary")
+          PY
+      - name: Remove private temporary inputs and checkpoints
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/opta" "$RUNNER_TEMP/bootstrap" "$RUNNER_TEMP/incremental" "$RUNNER_TEMP/continuous" "$RUNNER_TEMP/delta.json"
