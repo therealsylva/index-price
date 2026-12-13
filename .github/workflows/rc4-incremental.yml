@@ -1,0 +1,40 @@
+name: RC4 incremental verification
+on:
+  pull_request:
+    paths: ['rc4/**', 'tools/update.py', '.github/workflows/rc4-incremental.yml']
+  push:
+    branches: [fix/rc4-incremental-state]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checkpoint-unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r rc4/requirements.txt
+      - run: python rc4/test_incremental.py
+      - run: python rc4/test_schedule.py
+      - run: python tools/update.py --verify
+  bootstrap-and-parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r rc4/requirements.txt
+      - name: Reconstruct approved baseline privately on ephemeral runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/opta"
+          for name in fixtures lineups player_stats; do
+            curl --fail --location --retry 3 "https://github.com/peteowen1/pannadata/releases/download/opta-latest/opta_$name.parquet" -o "$RUNNER_TEMP/opta/opta_$name.parquet"
+          done
+          sha256sum "$RUNNER_TEMP"/opta/*.parquet
+          python rc4/parity.py "$RUNNER_TEMP/opta"

@@ -4,16 +4,18 @@
 
 ## Update the index
 
-Use Python 3.12. Supply a refreshed full [Opta snapshot](rc4/README.md) starting in 2014/15. Keep the raw files and replay audit outside the repository. Set DAY to the final reconciled match date and OUT to a new directory.
+Use Python 3.12. Routine updates consume a private checkpoint and only newly completed, reconciled match statistics. The existing prices alone cannot reconstruct the forecast. Use the private checkpoint bound to rc4/current.json. The December 12 release combines Opta and FotMob. A fresh Opta download alone cannot reconstruct that release.
 
 ```sh
 python3 -m pip install -r rc4/requirements.txt
 npm run verify
-npm run update -- "$SOURCE" "$OUT" --through "$DAY" --publish
+npm run update -- "$BATCH_JSON" "$OUT" --through "$DAY" --checkpoint "$CURRENT_CHECKPOINT" --calendar "$SCHEDULE_JSON" --publish
 npm run verify
 ```
 
-Omit `--publish` to preview in a fresh audit directory. The equivalent direct command is `python3 tools/update.py "$SOURCE" "$OUT" --through "$DAY" --publish`. Publication stages files in the checkout for review. It never pushes or deploys. Each new release must advance the match date and game count and retain prior entities. Reconcile missing fixtures and history corrections before accepting a release. See the [operator checklist](instructionmodel.md).
+Bootstrap must reproduce every published reference, band, last appearance and summary count; it does not publish. For later updates use the checkpoint from the last accepted release, not the initial bootstrap. Keep checkpoints and normalized provider inputs in durable private storage outside the repository. The release pointer binds the new checkpoint by SHA-256. Do not discard an accepted checkpoint until its successor is backed up. A changed engine or historical correction requires a reviewed rebootstrap.
+
+The normalized batch uses canonical RC4 IDs, independently reconciled expected match IDs, dates, final scores, positions, minutes and explicit statistical fields. See [batch format](rc4/BATCH.md). Omit `--publish` for a preview. Publication stages files in the checkout for review, never pushes or deploys. Keep the existing UTC-date batching convention until intraday sequencing is separately approved.
 
 Read the date from `rc4/current.json` and open `rc4/releases/<asOf>/`. The compressed CSV contains every reference and band. The market table ranks clubs, players and pairs separately. The summary records coverage. Check the three file hashes with `npm run verify`.
 

@@ -12,6 +12,8 @@ from pathlib import Path
 import numpy as np
 from model import CLUB, ROLES, Forecast, damp
 from source import COMPETITIONS, FIELDS, load
+from checkpoint import read_checkpoint, write_checkpoint, restore_arrays, verify_prices
+from batch import load_batch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -113,14 +115,31 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--through", type=date.fromisoformat, default=date.today())
+    parser.add_argument("--resume", type=Path, help="Verified previous RC4 checkpoint")
+    parser.add_argument("--baseline", type=Path, help="Current published RC4 release directory")
     args = parser.parse_args()
+    if bool(args.resume) != bool(args.baseline):
+        parser.error("--resume and --baseline must be supplied together")
     out = args.out.resolve()
     if out.is_relative_to(ROOT):
         parser.error("Use an output folder outside the repository")
     out.mkdir(parents=True, exist_ok=False)
     policy = load_band_policy(ROOT / "config/publication-v3.json")
     cutoff, old = read_rc3()
-    games, db = load(args.source, args.through)
+    saved = read_checkpoint(args.resume) if args.resume else None
+    if saved:
+        meta, arrays = saved
+        verify_prices(meta, arrays, args.baseline, limits, policy)
+        if args.source.is_file():
+            games, db = load_batch(args.source, args.through, meta["last"])
+        else:
+            games, db = load(args.source, args.through)
+        if any(str(g[2]) <= meta["last"] for g in games):
+            raise ValueError("Incremental input must contain only new match dates")
+        if set(str(g[1]) for g in games) & set(meta["match_ids"]):
+            raise ValueError("Previously processed match ID")
+    else:
+        games, db = load(args.source, args.through)
     print("Loaded", len(games), "matches", flush=True)
     names = {"club:" + g[i]: g[i + 2] for g in games for i in (5, 6)}
     names.update(
@@ -131,6 +150,10 @@ def main():
             ).fetchall()
         }
     )
+    names = dict(sorted(names.items()))
+    if saved:
+        # Preserve existing indices and append newly observed entities only.
+        names = dict(meta["names"]) | names
     keys = list(names)
     index = {k: i for i, k in enumerate(keys)}
     size = len(keys)
@@ -148,6 +171,22 @@ def main():
     counts = Counter()
     seasonal = Counter()
     europe = Counter()
+    if saved:
+        model_arrays = {k: getattr(model, k) for k in ("last", "minutes", "total", "trials", "form", "recent", "support")}
+        restore_arrays(arrays, {"value": value, "change": change, "num": num, "profiles": profiles, "last_role": last_role, "last_profile": last_profile, **model_arrays}, len(meta["names"]))
+        rolling[:, :len(meta["names"])] = arrays["rolling"]
+        model.pool[:] = arrays["pool"]
+        model.samples = arrays["samples"].tolist()
+        model.month, model.rho = meta["month"], meta["rho"]
+        last_day = date.fromisoformat(meta["last"]).toordinal()
+        counts.update(meta["counts"])
+        seasonal.update({(k, bool(i)): n for k, v in meta["seasons"].items() for i, n in enumerate(reversed(v))})
+        europe.update({(k, bool(i)): n for k, v in meta["europe_sep_oct"].items() for i, n in enumerate(reversed(v))})
+        if "comparison_value" in arrays:
+            cv, cn = np.zeros(size, dtype=np.int64), np.zeros(size, dtype=int)
+            cv[:len(meta["names"])] = arrays["comparison_value"]
+            cn[:len(meta["names"])] = arrays["comparison_num"]
+            comparison = cv, cn
     field_index = {k: i for i, k in enumerate(FIELDS)}
     club_goals = field_index["goals"]
     conceded = field_index["goalsConceded"]
@@ -238,7 +277,7 @@ def main():
                     duration.append(min(120, mins))
                     side.append(j * 2 + s)
                     events_raw.append(
-                        [x or 0 for x in stats] if observed else [np.nan] * len(FIELDS)
+                        [x if x is not None else (np.nan if saved and args.source.is_file() else 0) for x in stats] if observed else [np.nan] * len(FIELDS)
                     )
             ids = np.array(club_ids + people)
             if len(np.unique(ids)) != len(ids):
@@ -390,22 +429,28 @@ def main():
             )
     export_markets(out)
     report = dict(
-        first=str(games[0][2]),
+        first=meta["first"] if saved else str(games[0][2]),
         last=str(games[-1][2]),
-        games=len(games),
+        games=len(games) + (meta["games"] if saved else 0),
         rc3_day=cutoff,
         clubs=int((last_role == CLUB).sum()),
         players=int(((num > 0) & (last_role != CLUB)).sum()),
         counts=dict(counts),
         seasons={
             s: [seasonal[s, True], seasonal[s, False]]
-            for s in sorted(set(g[4] for g in games))
+            for s in sorted({k[0] for k in seasonal} | set(g[4] for g in games))
         },
         europe_sep_oct={
             c: [europe[c, True], europe[c, False]] for c in COMPETITIONS[5:]
         },
     )
     (out / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
+    state = dict(report, names=list(names.items()), match_ids=(meta["match_ids"] if saved else []) + [str(g[1]) for g in games], month=model.month, rho=float(model.rho))
+    data = dict(value=value, change=change, num=num, profiles=profiles, last_role=last_role, last_profile=last_profile, rolling=rolling, pool=model.pool, samples=np.asarray(model.samples, dtype=float))
+    data.update({k: getattr(model, k) for k in ("last", "minutes", "total", "trials", "form", "recent", "support")})
+    if comparison is not None:
+        data.update(comparison_value=comparison[0], comparison_num=comparison[1])
+    write_checkpoint(out / "checkpoint.npz", state, data)
     print(report)
 
 
