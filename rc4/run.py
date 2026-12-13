@@ -150,6 +150,7 @@ def main():
             ).fetchall()
         }
     )
+    names = dict(sorted(names.items()))
     if saved:
         # Preserve existing indices and append newly observed entities only.
         names = dict(meta["names"]) | names
