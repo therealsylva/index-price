@@ -76,6 +76,7 @@ def publish(out, old):
             games=summary["games"],
             sha256={p.name: digest(p) for p in sorted(stage.iterdir())},
         )
+        info["checkpointSha256"] = digest(out / "checkpoint.npz")
         pointer = Path(tmp) / "next.json"
         pointer.write_text(json.dumps(info, indent=2) + "\n")
         if (verify() if CURRENT.exists() else None) != old:
@@ -92,7 +93,10 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__, epilog="Use --verify alone to check the current release."
     )
-    parser.add_argument("source", type=Path, help="Full Opta parquet snapshot")
+    parser.add_argument("source", type=Path, help="Reconciled normalized match JSON (or historical Opta directory for --bootstrap)")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--checkpoint", type=Path, help="Private checkpoint from the current release")
+    mode.add_argument("--bootstrap", action="store_true", help="Reconstruct the current published baseline once")
     parser.add_argument(
         "out", type=Path, help="New audit folder outside the repository"
     )
@@ -104,6 +108,17 @@ def main():
     )
     args = parser.parse_args()
     old = verify() if CURRENT.exists() else None
+    if not old:
+        parser.error("A published RC4 baseline is required")
+    baseline = RC4 / "releases" / old["asOf"]
+    if args.bootstrap:
+        if args.publish or args.through.isoformat() != old["asOf"] or not args.source.is_dir():
+            parser.error("Bootstrap uses historical data through the current cutoff without publishing")
+    else:
+        if args.through.isoformat() <= old["asOf"] or not args.source.is_file():
+            parser.error("Routine updates require a reconciled JSON batch advancing the cutoff")
+        if old.get("checkpointSha256") and digest(args.checkpoint) != old["checkpointSha256"]:
+            raise ValueError("Checkpoint checksum differs from the current release")
     subprocess.run(
         [
             sys.executable,
@@ -112,9 +127,17 @@ def main():
             str(args.out),
             "--through",
             args.through.isoformat(),
+            *(["--resume", str(args.checkpoint), "--baseline", str(baseline)] if args.checkpoint else []),
         ],
         check=True,
     )
+    if args.bootstrap:
+        sys.path.insert(0, str(RC4))
+        from checkpoint import read_checkpoint, verify_prices
+        from run import limits, load_band_policy
+        meta, arrays = read_checkpoint(args.out / "checkpoint.npz")
+        verify_prices(meta, arrays, baseline, limits, load_band_policy(ROOT / "config/publication-v3.json"))
+        print("Bootstrap matches the published baseline. Preserve checkpoint.npz privately.")
     if args.publish:
         publish(args.out, old)
 
