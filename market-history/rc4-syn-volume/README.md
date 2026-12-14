@@ -1,0 +1,1 @@
+SYN volume only. Each row starts a five-minute UTC bucket. Columns are USD per symbol. These are scenario data, independent of actual fixtures and executions. Never count as live turnover, expose future buckets, or feed pricing. Run python3 generate.py here to reproduce the series.
