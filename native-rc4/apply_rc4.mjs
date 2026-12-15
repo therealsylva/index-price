@@ -106,11 +106,11 @@ async function main(){
     module('apps/api/src/trading-runtime-client.js'),
   ]);
   const bundle=loadCurrentPublicPrices(source);
-  if(bundle.manifest.methodologyVersion!=='RC4'||bundle.manifest.snapshotRows!==24681||bundle.manifest.movementRows!==24681||bundle.manifest.asOf!=='2026-12-12T00:00:00.000Z')
+  if(bundle.manifest.methodologyVersion!=='RC4'||bundle.manifest.snapshotRows!==24684||bundle.manifest.movementRows<24681||bundle.manifest.movementRows>24684||bundle.manifest.asOf!=='2026-12-15T00:00:00.000Z')
     throw Error('unexpected_verified_index_release');
   const ready=await fetch('http://127.0.0.1:3000/ready',{signal:AbortSignal.timeout(10000)});
   const state=await ready.json();
-  if(!ready.ok||state.mode!=='production'||![37,38].includes(state.markets?.length)||!state.markets.every(m=>m.status==='ready'))
+  if(!ready.ok||state.mode!=='production'||state.markets?.length!==37||!state.markets.every(m=>m.status==='ready'))
     throw Error('native_api_not_ready');
   const client=createDatabaseClient();
   if(client.constructor.name!=='PostgresRpcClient')throw Error('native_postgres_client_required');
