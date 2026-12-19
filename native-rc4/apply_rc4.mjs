@@ -52,8 +52,7 @@ export async function applyRelease({bundle,client,runtime,queue,publish,dependen
   const markets=await rpc('list_active_market_publications');
   const plan=planRelease({bundle,markets,...dependencies});
   const saved=await rpc('read_index_price_release');
-  if(saved?.manifestText&&Date.parse(JSON.parse(saved.manifestText).asOf)>Date.parse(bundle.manifest.asOf))
-    throw Error('refusing_to_replace_newer_official_index');
+  checkStoredRelease(saved,bundle);
   // Check every live runtime fence before the first database or queue write.
   for(const market of markets){
     const snapshot=await runtime.marketSnapshot({marketId:market.marketId});
@@ -61,7 +60,7 @@ export async function applyRelease({bundle,client,runtime,queue,publish,dependen
       throw Error('market_publication_in_progress:'+market.symbol);
   }
   onProgress({stage:'preflight_complete',markets:markets.length,changed:plan.publications.length});
-  await publish(client,bundle);
+  if(!saved?.manifestHash||saved.manifestHash!==bundle.manifestHash)await publish(client,bundle);
   onProgress({stage:'official_index_imported',asOf:bundle.manifest.asOf});
   for(const p of plan.publications){
     await queue(p);
@@ -89,6 +88,31 @@ export async function applyRelease({bundle,client,runtime,queue,publish,dependen
           databaseBandsVerified:true,runtimeBandsVerified:true};
 }
 
+export function verifyCurrentRelease(manifest, root=new URL('../rc4/', import.meta.url)){
+  const read=path=>JSON.parse(readFileSync(new URL(path,root),'utf8'));
+  const pointer=read('current.json');
+  const day=pointer.asOf;
+  if(pointer.methodology!=='RC4'||!/^\d{4}-\d{2}-\d{2}$/.test(day))
+    throw Error('invalid_rc4_pointer');
+  const summary=read('releases/'+day+'/summary.json');
+  const midnight=Date.parse(day+'T00:00:00Z');
+  const after=days=>new Date(midnight+days*86400000).toISOString();
+  if(summary.last!==day||summary.games!==pointer.games||
+     manifest.methodologyVersion!=='RC4'||manifest.snapshotId!=='rc4-'+day||
+     !/^[a-f0-9]{64}$/.test(manifest.sourcePricesSha256)||
+     manifest.sourcePricesSha256!==pointer.sha256['prices.csv.gz']||
+     manifest.asOf!==after(1)||manifest.bandHorizonEnd!==after(4)||manifest.bandHorizonHours!==72||
+     manifest.snapshotRows!==summary.clubs+summary.players||
+     !Number.isSafeInteger(manifest.movementRows)||manifest.movementRows<0||
+     manifest.movementRows>manifest.snapshotRows)
+    throw Error('unexpected_verified_index_release');
+}
+
+function checkStoredRelease(saved,bundle){
+  if(saved?.manifestText&&Date.parse(JSON.parse(saved.manifestText).asOf)>Date.parse(bundle.manifest.asOf))
+    throw Error('refusing_to_replace_newer_official_index');
+}
+
 async function main(){
   const source=resolve(process.argv[2]??'.');
   const apply=process.argv.includes('--apply');
@@ -106,8 +130,7 @@ async function main(){
     module('apps/api/src/trading-runtime-client.js'),
   ]);
   const bundle=loadCurrentPublicPrices(source);
-  if(bundle.manifest.methodologyVersion!=='RC4'||bundle.manifest.snapshotRows!==24684||bundle.manifest.movementRows<24681||bundle.manifest.movementRows>24684||bundle.manifest.asOf!=='2026-12-15T00:00:00.000Z')
-    throw Error('unexpected_verified_index_release');
+  verifyCurrentRelease(bundle.manifest);
   const ready=await fetch('http://127.0.0.1:3000/ready',{signal:AbortSignal.timeout(10000)});
   const state=await ready.json();
   if(!ready.ok||state.mode!=='production'||state.markets?.length!==37||!state.markets.every(m=>m.status==='ready'))
@@ -126,6 +149,9 @@ async function main(){
     };
     const response=await client.rpc('list_active_market_publications');
     if(response.error)throw Error('market_registry_unavailable');
+    const saved=await client.rpc('read_index_price_release');
+    if(saved.error)throw Error('index_state_unavailable');
+    checkStoredRelease(saved.data,bundle);
     const plan=planRelease({bundle,markets:response.data,...lifecycle});
     for(const m of response.data){
       const live=await runtime.marketSnapshot({marketId:m.marketId});
@@ -141,4 +167,3 @@ async function main(){
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)
   main().catch(error=>{console.error(error.message);process.exitCode=1;});
-
