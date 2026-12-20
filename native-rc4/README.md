@@ -1,7 +1,11 @@
-# Native RC4 reference migration
+# Native RC4 price updates
 
-This adapter publishes the approved RC4 release through the native backend's existing public-price importer and market lifecycle. It uses the prior reference and last movement metadata extracted from the approved full replay. The compact wire release carries all 24,681 references and one real last movement per entity; the complete replay is archived separately. The last movement's UTC date is represented at end-of-day precision because exact fixture completion timestamps were not retained. The existing public archive is not deleted.
+Run from the index-price checkout with rc4, tools and native-rc4 present.
 
-Generate in a fresh directory with `python3 native-rc4/prepare_rc4.py /tmp/rc4-wire`. The approved RC4 release and metadata checksums must match. Preview with `/usr/local/bin/node native-rc4/apply_rc4.mjs /tmp/rc4-wire`. Apply with the same command plus `--apply` after backing up native PostgreSQL and stopping the maker. The API and matching engine must stay running to process lifecycle corrections. Check runtime fences and bands before restarting the API.
+- `bash native-rc4/rollout.sh --verify` checks the current release hashes and summary, prepares the wire files and checks the resulting manifest offline.
+- On the production VPS, back up PostgreSQL and run `bash native-rc4/rollout.sh --apply`. The API and matching engine must be running. The command checks the plan, pauses an active maker, publishes the official release, verifies the database and runtime bands, restarts the API and checks for outstanding corrections before resuming the maker. If interrupted after pausing, resolve the reported failure and rerun the same release to finish verification and resume the maker.
+- The old rollout_dec14.sh command delegates to rollout.sh. Neither command deploys Trading Desk code or changes the registry.
 
-The adapter deliberately retains existing market identities and pair definitions. It migrates references even with the old 38-contract registry. The 37-market identity changes and SYN archive activation are distinct follow-up operations. The adapter does not clear trading state or reset accounts. It refuses newer/live publications rather than overwriting them. No automatic RC3 forward calculation should be used after this switch; prepare new RC4 releases separately.
+rc4/current.json selects the release. Its UTC day closes at midnight the next day, followed by the 72-hour band horizon. Keep all dated release folders from the 2026-12-11 metadata baseline onward. The adapter uses compact snapshots through the selected day to preserve previous references and versions. It does not replay matches. Versions count changes between published snapshots, so multiple matches in a single batch can produce one movement. Event timestamps use the end of the last played UTC day.
+
+The native backend validates wire shards before publication. A newer saved release blocks rollback. Live market changes and newer market publications are guarded separately. The current production registry has 37 markets. Account and trading state are retained.
